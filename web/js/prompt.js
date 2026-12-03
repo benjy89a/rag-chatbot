@@ -21,16 +21,36 @@ export function nowKST(date = new Date()) {
   return `${s} (KST)`;
 }
 
-export function formatChunks(results) {
-  return results.map((r) => `[${r.chunk.id} | ${r.chunk.section}] ${r.chunk.text}`).join("\n\n");
+// 자료 형식. 0.8b가 "[ID | 섹션]" 머리말째 청크를 베껴 쓰는 문제(small-base Q5·Q12·Q15)를 보려고 나눴다.
+//   header: [ID | 섹션] 본문 (기본)
+//   idonly: [ID] 본문 (섹션 이름 없음)
+//   tag:    <doc id="ID">본문</doc> (답변에 쓰는 [ID] 형식과 겉모양을 다르게)
+export const CHUNK_FORMATS = { header: "[ID | 섹션]", idonly: "[ID]", tag: "<doc id>" };
+
+export function formatChunks(results, format = "header") {
+  return results.map(({ chunk: c }) => {
+    if (format === "idonly") return `[${c.id}] ${c.text}`;
+    if (format === "tag") return `<doc id="${c.id}">\n${c.text}\n</doc>`;
+    return `[${c.id} | ${c.section}] ${c.text}`;
+  }).join("\n\n");
 }
+
+const FORMAT_DESC = {
+  header: "각 조각은 [ID | 섹션] 머리말로 시작합니다.",
+  idonly: "각 조각은 [ID] 머리말로 시작합니다.",
+  tag: '각 조각은 <doc id="ID"> … </doc> 로 감싸여 있습니다. 답변에는 이 태그를 쓰지 않습니다.',
+};
 
 export const REFUSAL_TOPICS = "다룰 수 있는 주제: FBX 익스포트·임포트 절차, FBX 임포트 옵션, 바인딩, 피벗 포인트, 트라이앵글화, LOD 생성·감소, 모프 타깃, 애니메이션 익스포트·임포트";
 
-export function buildMessages({ question, results, weak, variant = "base", now = new Date() }) {
+/** 코드 거절: 약한 근거일 때 모델을 부르지 않고 규칙 7의 두 줄을 그대로 낸다.
+ *  작은 모델(0.8b)은 약한 근거 경고를 받아도 가까운 청크를 나열했다(small-base Q12·Q18). */
+export const CODE_REFUSAL_ANSWER = `${REFUSAL_TEXT}\n${REFUSAL_TOPICS}`;
+
+export function buildMessages({ question, results, weak, variant = "base", chunkFormat = "header", now = new Date() }) {
   const rules = [
     "당신은 Maya·Blender에서 Unreal Engine 5.4로 FBX 스켈레탈 메시와 애니메이션을 넘기는 과정을 안내하는 도우미입니다.",
-    "사용자 메시지의 [자료]는 Unreal Engine 5.4 공식 한국어 문서(FBX 스켈레탈 메시·애니메이션·모프 타깃 파이프라인, FBX 임포트 옵션 레퍼런스, 스켈레탈 메시 LOD, FBX 콘텐츠 파이프라인 개요)에서 뽑은 조각입니다. 각 조각은 [ID | 섹션] 머리말로 시작합니다.",
+    `사용자 메시지의 [자료]는 Unreal Engine 5.4 공식 한국어 문서(FBX 스켈레탈 메시·애니메이션·모프 타깃 파이프라인, FBX 임포트 옵션 레퍼런스, 스켈레탈 메시 LOD, FBX 콘텐츠 파이프라인 개요)에서 뽑은 조각입니다. ${FORMAT_DESC[chunkFormat] || FORMAT_DESC.header}`,
     "규칙 1. 자료에 있는 내용만 한국어로 답합니다. 자료에 없는 사실·옵션 이름·수치는 지어내지 않습니다.",
     "규칙 2. 근거로 쓴 조각의 ID를 문장 끝에 대괄호로 표시합니다. 형식은 [SKM-010] 처럼 ID만 쓰고, 섹션 이름이나 '|'는 넣지 않습니다. 자료 목록에 없는 ID는 쓰지 않습니다.",
     "규칙 3. 조각을 그대로 복사하지 말고 질문에 필요한 내용만 골라 단계나 요점으로 정리합니다.",
@@ -45,7 +65,7 @@ export function buildMessages({ question, results, weak, variant = "base", now =
   rules.push(`현재 시각: ${nowKST(now)}. 오늘·내일·다음 주 같은 상대 시간 표현은 이 시각 기준으로 해석합니다.`);
 
   const system = rules.join("\n");
-  const user = `[자료]\n${formatChunks(results)}\n\n[질문]\n${question}`;
+  const user = `[자료]\n${formatChunks(results, chunkFormat)}\n\n[질문]\n${question}`;
   return [
     { role: "system", content: system },
     { role: "user", content: user },

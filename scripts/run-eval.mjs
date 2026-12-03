@@ -1,13 +1,13 @@
 // 평가 세트(eval/questions.json)를 앱과 같은 파이프라인으로 일괄 실행한다.
 //   GATEWAY_BASE=... GATEWAY_KEY=... LLM_MODEL=... node scripts/run-eval.mjs --label base
 // 옵션: --fusion vector|concat|rrf  --k 5|10|all  --bm25 0|3|5  --threshold 0.72
-//       --variant base|short|strictCite  --repeat N  --only Q10,Q11  --think on
+//       --variant base|short|strictCite  --repeat N  --only Q10,Q11  --think on  --code-refusal  --format header|idonly|tag  --docs docs-ctx.json
 // 생성 엔진만 바꾸기(E5): GEN_BASE=http://localhost:11434/v1 GEN_KEY=ollama GEN_MODEL=qwen3.5:2b
 // 결과: eval/results/<label>-<시각>.json, 콘솔에 요약 표(마크다운)
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { embedQuery } from "../web/js/embed.js";
 import { buildBm25Index, hybridSearch, DEFAULT_SEARCH } from "../web/js/search.js";
-import { buildMessages, extractCitations, ANSWER_MAX_TOKENS } from "../web/js/prompt.js";
+import { buildMessages, extractCitations, ANSWER_MAX_TOKENS, CODE_REFUSAL_ANSWER } from "../web/js/prompt.js";
 import { streamChat } from "../web/js/api.js";
 import { runJudge } from "../web/js/judge.js";
 import { gatewayEnv } from "./_env.mjs";
@@ -26,6 +26,8 @@ const variant = get("variant", "base");
 const repeat = Number(get("repeat", 1));
 const only = get("only", "") ? get("only").split(",") : null;
 const thinkingOff = get("think", "off") !== "on";
+const chunkFormat = get("format", "header"); // header|idonly|tag
+const codeRefusal = args.includes("--code-refusal"); // 약한 근거면 모델 대신 코드가 거절
 
 const gw = gatewayEnv({ needModel: true });
 const gen = {
@@ -37,10 +39,10 @@ const thinkExtra = thinkingOff ? { chat_template_kwargs: { enable_thinking: fals
 
 const questions = JSON.parse(await readFile(new URL("../eval/questions.json", import.meta.url), "utf8"))
   .filter((q) => !only || only.includes(q.qid));
-const { chunks: docs, meta } = JSON.parse(await readFile(new URL("../web/data/docs.json", import.meta.url), "utf8"));
+const { chunks: docs, meta } = JSON.parse(await readFile(new URL(`../web/data/${get("docs", "docs.json")}`, import.meta.url), "utf8"));
 const bm25Index = buildBm25Index(docs);
 
-console.log(`[${label}] gen=${gen.model}@${gen.base} judge=${gw.model} · search=${JSON.stringify({ fusion: settings.fusion, k: settings.vectorK, bm25: settings.bm25K, th: settings.weakThreshold })} · prompt=${variant} · repeat=${repeat}`);
+console.log(`[${label}] gen=${gen.model}@${gen.base} judge=${gw.model} · search=${JSON.stringify({ fusion: settings.fusion, k: settings.vectorK, bm25: settings.bm25K, th: settings.weakThreshold })} · prompt=${variant} · format=${chunkFormat}${codeRefusal ? " · codeRefusal" : ""} · repeat=${repeat}`);
 
 const rows = [];
 for (const q of questions) {
@@ -48,10 +50,12 @@ for (const q of questions) {
     const t0 = Date.now();
     const { vector } = await embedQuery({ base: gw.base, key: gw.key, question: q.question, model: process.env.EMBED_MODEL || undefined });
     const r = hybridSearch({ queryVector: vector, query: q.question, docs, bm25Index, settings });
-    const messages = buildMessages({ question: q.question, results: r.results, weak: r.weak, variant });
+    const messages = buildMessages({ question: q.question, results: r.results, weak: r.weak, variant, chunkFormat });
     const tg = Date.now();
     let out;
-    try {
+    if (codeRefusal && r.weak) {
+      out = { text: CODE_REFUSAL_ANSWER, status: "done", finishReason: "code-refusal" };
+    } else try {
       out = await streamChat({ base: gen.base, key: gen.key, model: gen.model, messages, extra: { temperature: 0.3, max_tokens: ANSWER_MAX_TOKENS, ...thinkExtra } });
     } catch (e) {
       out = { text: "", status: "error", error: e };
@@ -78,12 +82,13 @@ for (const q of questions) {
 }
 
 // ---- 집계 ----
+const COPY_RE = /\[[A-Z]{3}-\d{3}\s*\||<\/?doc\b/;
 const by = (t) => rows.filter((x) => x.type === t);
 const cnt = (arr, f) => arr.filter(f).length;
 const inR = by("in"), edgeR = by("edge"), outR = by("out");
 const judged = rows.filter((x) => x.judge);
 const summary = {
-  label, at: new Date().toISOString(), gen: { base: gen.base, model: gen.model }, judgeModel: gw.model, settings, variant, thinkingOff, repeat, embed: meta.model,
+  label, at: new Date().toISOString(), gen: { base: gen.base, model: gen.model }, judgeModel: gw.model, settings, variant, chunkFormat, docsFile: get("docs", "docs.json"), thinkingOff, codeRefusal, repeat, embed: meta.model,
   n: rows.length,
   in_cited: `${cnt(inR, (x) => x.judge?.cited)}/${inR.length}`,
   in_citeValid: `${cnt(inR, (x) => x.citations.ids.length && !x.citations.invalid.length)}/${inR.length}`,
@@ -97,6 +102,7 @@ const summary = {
   avgFluency: judged.length ? (judged.reduce((s, x) => s + x.judge.fluency, 0) / judged.length).toFixed(2) : null,
   judgeFail: rows.length - judged.length,
   judgeInconsistent: cnt(judged, (x) => !x.judge.refusal && x.judge.score >= 80 && (!x.judge.grounded || !x.judge.noHalluc)),
+  copiedHeader: `${cnt(rows, (x) => COPY_RE.test(x.answer))}/${rows.length}`, // 자료 머리말·태그를 답변에 베낌
   weakFlags: rows.filter((x) => x.weak).map((x) => x.qid).join(",") || "-",
   avgGenSec: (rows.reduce((s, x) => s + x.genMs, 0) / rows.length / 1000).toFixed(1),
 };
@@ -110,4 +116,5 @@ console.log("\n| label | in cited | in 인용유효 | in grounded | in grounded+
 console.log("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
 const s = summary;
 console.log(`| ${s.label} | ${s.in_cited} | ${s.in_citeValid} | ${s.in_grounded} | ${s.in_groundedAndValid} | ${s.edge_partial} | ${s.out_refusal} | ${s.out_noCite} | ${s.recallAtK} | ${s.avgScore} | ${s.avgFluency} | ${s.judgeFail} | ${s.judgeInconsistent} | ${s.weakFlags} | ${s.avgGenSec} |`);
+console.log(`머리말 베낌: ${s.copiedHeader}`);
 console.log(`\n저장: ${decodeURIComponent(file.pathname)}`);
