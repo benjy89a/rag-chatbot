@@ -120,6 +120,10 @@ function showBanner(err, retry) {
   let text = ERROR_GUIDE[kind] || err?.message || "";
   if (kind === "ratelimit" && err?.retryAfter) text += ` (Retry-After: ${err.retryAfter}초)`;
   if (kind === "protocol") text = err.message;
+  if (kind === "network" && profile === "local") {
+    text = "로컬 Ollama에 연결하지 못했습니다. Ollama가 실행 중인지 확인하세요.";
+    if (location.protocol === "https:") text += ` 배포 사이트에서 쓰려면 OLLAMA_ORIGINS에 ${location.origin} 을 넣고 Ollama를 완전히 종료 후 다시 켠 뒤, Chrome의 로컬 네트워크 접근 요청을 허용하세요(README "바로 써 보기").`;
+  }
   $("bannerText").textContent = text;
   $("bannerDetail").textContent = [err?.status ? `HTTP ${err.status}` : "", err?.detail || ""].filter(Boolean).join(" · ").slice(0, 300);
   bannerRetry = retry || null;

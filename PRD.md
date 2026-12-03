@@ -9,7 +9,8 @@
 | 자료 확인일 | 2026-12-03 |
 | 임베딩 모델 | `google/embeddinggemma-2` (텍스트 인코더만, 768차원) — Colab에서 실행 |
 | 웹 앱 | 순수 JavaScript 정적 사이트 (빌드 도구 없음) → GitHub Pages |
-| 상태 | 초안 v2 — 사용자 최종 확인 대기 |
+| 배포 | https://benjy89a.github.io/rag-chatbot/ (저장소 https://github.com/benjy89a/rag-chatbot) |
+| 상태 | v3 — 구현·배포 완료. 자료 6개 페이지·청크 64개로 확장(2026-12-03) |
 
 ## 1. 문제 정의
 
@@ -141,7 +142,7 @@
 ### 7.3 정적 벡터스토어 (`web/data/docs.json`)
 
 - 청크마다 `vector`(768개 숫자, L2 정규화)를 붙인 파일입니다. 미리 계산해 저장소에 커밋합니다.
-- 생성: `scripts/embed-docs.mjs`(Node)가 Colab 게이트웨이 `/v1/embeddings`를 호출해 만듭니다.
+- 생성: `scripts/embed-docs.mjs`(Node)가 게이트웨이 `/v1/embeddings`를 호출해 만듭니다. 현재 파일은 같은 게이트웨이 코드를 로컬 CPU(float32)로 띄워 생성했습니다(README 구현 메모).
 - 문서 입력 형식: `title: {section} | text: {text}`
 - 질문 입력 형식: `task: search result | query: {질문}`
 - 접두어는 **클라이언트 공용 모듈(`web/js/embed.js`) 한 곳에서** 붙입니다. 브라우저와 Node 스크립트가 같은 모듈을 씁니다.
@@ -179,6 +180,7 @@
 - **ngrok:** 주소에 `ngrok`이 들어가면 `ngrok-skip-browser-warning: 1` 헤더를 넣습니다. 다른 서버(로컬 Ollama 등)에는 넣지 않습니다. Ollama는 이 헤더를 CORS 프리플라이트에서 허용하지 않아, 붙이면 브라우저가 요청을 막습니다(실측).
 - **GPU 메모리:** vLLM과 임베딩 모델이 T4 한 장을 나눠 씁니다. vLLM의 `--gpu-memory-utilization`을 낮추거나 임베딩을 CPU로 돌립니다. Colab에서 측정한 뒤 정하고 README에 기록합니다.
 - **설치 확인(실측):** `sentence-transformers>=6.1.0`, `transformers>=5.18`이 필요합니다. 로컬 CPU에서 sentence-transformers 6.3.0 + transformers 5.25.1 + torch 2.15.0(cpu)으로 로드를 확인했습니다. 텍스트만 쓰더라도 이미지 처리기를 찾기 때문에 **Pillow와 torchvision이 없으면 로드가 실패**합니다. 노트북 설치 셀에 둘을 넣었습니다. 로드 시 `config_kwargs={"vision_config":None,"audio_config":None}`로 텍스트 부분만 올리고, dtype은 bf16(지원 GPU) 또는 float32를 씁니다(float16은 쓰지 않음).
+- **실행 프로필:** 화면에서 **Colab**(위 구성)과 **로컬**(내 PC Ollama `http://127.0.0.1:11434/v1`에 직접 연결, `qwen3.5:4b` + `embeddinggemma-2:270m`)을 고릅니다. Ollama의 embeddinggemma-2는 HF 모델과 같은 문장 코사인 0.9997 이상, 검색 1위 12/12 일치를 확인해 `docs.json` 하나를 함께 씁니다. 배포 사이트에서 로컬 프로필을 쓰려면 `OLLAMA_ORIGINS`에 Pages 출처를 넣습니다.
 - **엔진 비교(확장):** 생성 엔진은 바꿔 쓸 수 있게 둡니다. 기본은 Colab 게이트웨이이고, 다른 OpenAI 호환 서버(예: 로컬 Ollama)를 지정할 수 있습니다. 임베딩과 판정은 Colab 게이트웨이로 고정해, 엔진을 비교할 때 다른 조건이 같게 유지되도록 합니다.
 
 ## 9. 검색과 답변 정책
@@ -392,21 +394,25 @@
 3. **피드백 순환:** 내보낸 피드백 중 👎 사례를 실패 분석(11.5)에 넣고, 프롬프트·검색 설정 개선으로 연결합니다.
 4. **과정 관찰 UI:** 근거 모달, 단계 표시, 경고 배지(MVP에 포함). 추가로 판정과 피드백이 엇갈리는 사례를 표시합니다.
 
-## 17. 저장소 구조 (계획)
+## 17. 저장소 구조
 
 ```
 PRD.md
 README.md
-colab/gateway.ipynb          # 설치, vLLM, FastAPI 게이트웨이, ngrok
+colab/gateway.ipynb          # 설치, vLLM, FastAPI 게이트웨이, ngrok (build_notebook.py로 생성)
+colab/gateway.py             # 게이트웨이 본체(임베딩·키 검사·프록시)
 web/                         # GitHub Pages 배포 대상 (빌드 없음)
   index.html
   css/style.css
-  js/  app.js embed.js search.js prompt.js stream.js judge.js feedback.js
+  js/  app.js api.js embed.js search.js prompt.js judge.js feedback.js pages.js
   data/chunks.json  data/docs.json
 scripts/
   embed-docs.mjs             # chunks.json → docs.json (게이트웨이 호출)
   check-retrieval.mjs        # 질문별 상위 청크·점수 출력, --hybrid
   run-eval.mjs               # 평가 세트 일괄 실행 → eval/results/
+  compare-ollama-embed.mjs   # HF↔Ollama 임베딩 동등성 확인
+  build-chunks-v2.py         # 추가 4개 페이지 청크 조립(원문 블록 번호 지정)
+  local-gateway.ps1          # 로컬 키 검사용 게이트웨이
 eval/questions.json  eval/results/
 .github/workflows/pages.yml
 ```
@@ -421,9 +427,9 @@ eval/questions.json  eval/results/
 | 4. 자동 판정, 사람 피드백, 루브릭 실험 표 | 10, 11절 |
 | 5. 배포, 수용 기준 재확인, 확장 시도 | 14, 15, 16절 |
 
-## 19. 열린 질문 ([결정 필요])
+## 19. 결정 기록 (초안의 열린 질문)
 
-1. 답변·판정 모델: 교안 기본(`cyankiwi/Qwen3.5-4B-AWQ-4bit`)을 쓸지 다른 모델을 쓸지
-2. 임베딩 실행 장치: Colab GPU와 CPU 중 어디서 돌릴지 (측정 후 결정)
-3. 약한 근거 임계값: 0.72로 결정 (9.5, 측정 근거 기록)
-4. GitHub 저장소 이름과 공개 여부
+1. 답변·판정 모델: 교안 기본 `cyankiwi/Qwen3.5-4B-AWQ-4bit`(Colab vLLM). 로컬 프로필은 Ollama `qwen3.5:4b`. 0.8b는 E5에서 경계·범위 밖 품질이 떨어져 기본으로 쓰지 않음
+2. 임베딩 실행 장치: CPU float32. T4는 bf16을 지원하지 않고(연산 능력 7.5) float16은 쓰지 않으므로, vLLM과 GPU를 나누지 않도록 CPU로 고정
+3. 약한 근거 임계값: 0.72 (9.5, v1·v2 측정 근거 기록)
+4. 저장소: 공개 `benjy89a/rag-chatbot`, Pages는 GitHub Actions로 `web/` 배포

@@ -12,6 +12,25 @@ Maya·Blender에서 만든 스켈레탈 메시와 애니메이션을 FBX로 언�
   - [FBX 임포트 옵션 레퍼런스](https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4) `IMP` (스태틱 메시 옵션 제외)
   - [스켈레탈 메시 LOD](https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4) `LOD`
 
+## 바로 써 보기 (링크만으로 접속)
+
+1. https://benjy89a.github.io/rag-chatbot/ 를 엽니다. 소개, 자료 범위, 연결 패널이 보입니다.
+2. 답변을 받으려면 OpenAI 호환 서버가 하나 필요합니다. 아래 둘 중 하나를 고릅니다.
+   - **Colab 프로필:** 작성자가 Colab 게이트웨이를 켜 둔 동안만 쓸 수 있습니다(무료 Colab이라 상시 운영하지 않음). ngrok 주소와 키를 받아 입력합니다.
+   - **로컬 프로필 (권장, 누구나 가능):** 내 PC에 [Ollama](https://ollama.com)를 설치하고 아래를 한 번 실행합니다.
+     ```powershell
+     ollama pull qwen3.5:4b
+     ```
+     ```powershell
+     ollama pull embeddinggemma-2:270m
+     ```
+     ```powershell
+     [Environment]::SetEnvironmentVariable("OLLAMA_ORIGINS", "https://benjy89a.github.io", "User")
+     ```
+     그다음 트레이의 Ollama를 **Quit 후 다시 실행**합니다(환경 변수는 새 프로세스에만 적용). macOS·Linux에서는 `OLLAMA_ORIGINS=https://benjy89a.github.io ollama serve`로 실행합니다.
+3. 화면에서 **로컬**을 고르고 **연결 확인**을 누릅니다. 주소 `http://127.0.0.1:11434/v1`, 모델 `qwen3.5:4b`는 자동으로 채워지고 키는 비워 둡니다. Chrome이 로컬 네트워크 접근을 물으면 허용합니다.
+4. 벡터스토어·답변 모델·임베딩 세 점이 초록색이 되면 예시 질문을 눌러 봅니다.
+
 ## 구성
 
 ```
@@ -29,12 +48,12 @@ ngrok → Colab FastAPI 게이트웨이 :8020 (임베딩은 CPU float32)
 
 | 폴더 | 내용 |
 |---|---|
-| `web/` | 배포되는 정적 사이트. `js/api.js`(SSE·오류 분류), `embed.js`, `search.js`, `prompt.js`, `judge.js`, `feedback.js`, `app.js` |
+| `web/` | 배포되는 정적 사이트. `js/api.js`(SSE·오류 분류), `embed.js`, `search.js`, `prompt.js`, `judge.js`, `feedback.js`, `pages.js`(자료 페이지 목록), `app.js` |
 | `web/data/chunks.json` | 청크 원본(id, page, section, dcc, text, url+앵커, checkedAt) |
 | `web/data/docs.json` | 벡터스토어(메타: 모델·차원·접두어·장치·dtype) |
 | `colab/` | `gateway.py`, `gateway.ipynb`(`build_notebook.py`로 생성) |
-| `scripts/` | `embed-docs.mjs`(벡터 생성), `check-retrieval.mjs`(검색 점검), `run-eval.mjs`(평가 일괄 실행) |
-| `eval/` | `questions.json`(12문항), `results/`(실행 결과 JSON) |
+| `scripts/` | `embed-docs.mjs`(벡터 생성), `check-retrieval.mjs`(검색 점검), `run-eval.mjs`(평가 일괄 실행), `compare-ollama-embed.mjs`(HF↔Ollama 임베딩 비교), `build-chunks-v2.py`(추가 4개 페이지 청크 조립), `local-gateway.ps1`(로컬 키 검사용 게이트웨이) |
+| `eval/` | `questions.json`(19문항), `results/`(실행 결과 JSON) |
 
 ## 실행 방법
 
@@ -105,7 +124,7 @@ $env:GATEWAY_KEY="testkey"; npm run gateway:local
 export GATEWAY_BASE=https://xxxx.ngrok-free.app/v1 GATEWAY_KEY=... LLM_MODEL=cyankiwi/Qwen3.5-4B-AWQ-4bit
 node scripts/embed-docs.mjs                       # chunks.json → docs.json
 node scripts/check-retrieval.mjs --hybrid "질문"  # 검색만 점검
-node scripts/run-eval.mjs --label base            # 평가 12문항
+node scripts/run-eval.mjs --label base            # 평가 19문항
 ```
 
 로컬 Ollama로 평가를 돌릴 때는 다음과 같이 합니다.

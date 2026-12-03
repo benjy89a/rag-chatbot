@@ -12,7 +12,7 @@ export class ApiError extends Error {
 }
 
 export const ERROR_GUIDE = {
-  network: "서버에 연결하지 못했습니다. 주소(/v1까지), Colab 셀과 ngrok 터널이 켜져 있는지, 터널 주소가 바뀌지 않았는지 확인하세요.",
+  network: "서버에 연결하지 못했습니다. 주소(/v1까지)를 확인하세요. Colab이면 셀과 ngrok 터널이 켜져 있는지·주소가 바뀌지 않았는지, 로컬이면 Ollama가 실행 중인지 확인하세요.",
   auth: "401 인증 오류입니다. 게이트웨이 키(Colab의 GATEWAY_KEY)를 확인하세요.",
   notfound: "404 오류입니다. 주소 끝의 /v1 경로와 모델명을 확인하세요(없는 모델은 보통 404).",
   ratelimit: "429 요청이 너무 많습니다. 잠시 후 다시 시도하세요.",
