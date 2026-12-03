@@ -122,7 +122,7 @@ $env:GATEWAY_KEY="testkey"; npm run gateway:local
 
 ```bash
 export GATEWAY_BASE=https://xxxx.ngrok-free.app/v1 GATEWAY_KEY=... LLM_MODEL=cyankiwi/Qwen3.5-4B-AWQ-4bit
-node scripts/embed-docs.mjs                       # chunks.json → docs.json
+node scripts/embed-docs.mjs                       # chunks-ctx.json(문맥 포함) → docs.json, eval/CONTEXTUAL.md 참고
 node scripts/check-retrieval.mjs --hybrid "질문"  # 검색만 점검
 node scripts/run-eval.mjs --label base            # 평가 19문항
 ```

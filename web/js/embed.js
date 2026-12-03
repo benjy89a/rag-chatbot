@@ -11,8 +11,10 @@ export function queryInput(question) {
   return `${QUERY_PREFIX}${question.trim()}`;
 }
 
+// chunk.context(컨텍스트 검색용 문맥 문장, scripts/build-context.mjs)가 있으면 본문 앞에 붙여 임베딩한다.
 export function docInput(chunk) {
-  return DOC_TEMPLATE.replace("{section}", chunk.section || "none").replace("{text}", chunk.text);
+  const text = chunk.context ? `${chunk.context}\n${chunk.text}` : chunk.text;
+  return DOC_TEMPLATE.replace("{section}", chunk.section || "none").replace("{text}", text);
 }
 
 export function l2norm(v) {

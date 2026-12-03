@@ -44,7 +44,8 @@ export function tokenize(text) {
 }
 
 export function buildBm25Index(docs) {
-  const toks = docs.map((d) => tokenize(d.text)); // 청크 본문만 검색(ID·section 제외)
+  // 청크 본문만 검색(ID·section 제외). 컨텍스트 검색용 문맥(d.context)이 있으면 함께 색인한다.
+  const toks = docs.map((d) => tokenize(d.context ? `${d.context} ${d.text}` : d.text));
   const avgdl = toks.reduce((s, t) => s + t.length, 0) / Math.max(1, toks.length);
   return { toks, avgdl, N: docs.length };
 }
