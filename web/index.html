@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FBX 파이프라인 안내 챗봇 · UE 5.4</title>
+  <meta name="description" content="Maya·Blender에서 Unreal Engine 5.4로 FBX 스켈레탈 메시와 애니메이션을 넘길 때 공식 한국어 문서를 근거로 답하는 RAG 챗봇">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>FBX 파이프라인 안내 챗봇</h1>
+        <p class="sub">Maya · Blender → Unreal Engine 5.4 · 공식 한국어 문서 근거</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="statusPill" class="pill pill-idle">연결 전</span>
+      <button id="btnSettings" class="ghost" type="button" aria-expanded="false" aria-controls="settings">⚙ 설정</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden>
+    <div>
+      <strong id="bannerTitle"></strong>
+      <p id="bannerText"></p>
+      <p id="bannerDetail" class="mono small"></p>
+    </div>
+    <div class="banner-actions">
+      <button id="bannerRetry" type="button">재시도</button>
+      <button id="bannerClose" class="ghost" type="button" aria-label="닫기">✕</button>
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="col-main">
+      <details id="intro" class="card intro" open>
+        <summary><h2>이 챗봇이 하는 일</h2></summary>
+        <div class="intro-grid">
+          <div>
+            <h3>대상</h3>
+            <p>Maya 또는 Blender에서 리깅한 캐릭터를 <b>FBX</b>로 <b>Unreal Engine 5.4</b>에 넘기려는 TA·리거·애니메이터.</p>
+            <h3>자료 범위 (공식 한국어판, 2026-12-03 확인)</h3>
+            <ul class="src-list" id="srcList"></ul>
+            <p class="small muted">원문의 Maya 탭만 사용합니다. Blender 전용 설정은 공식 문서에 없어 "자료에 없음"으로 안내합니다.</p>
+          </div>
+          <div>
+            <h3>출처 확인 방식</h3>
+            <p>답변의 <code>[SKM-001]</code> 같은 표시가 근거 조각입니다. 답변 아래 <b>출처 칩</b>을 누르면 조각 전문과 원문 링크를 볼 수 있고, 오른쪽 <b>검색 결과</b> 패널에 순위·점수가 나옵니다.</p>
+            <h3>범위 밖 질문</h3>
+            <p>날씨, 나이아가라, C++, 컨트롤 릭, 머티리얼 제작 등은 "자료에 없습니다"라고 답합니다.</p>
+            <h3>두 배지는 다릅니다</h3>
+            <p><span class="badge b-ground">근거</span> 출처에 근거했는가 · <span class="badge b-fluency">문장</span> 자연스러운가.
+              <br><span class="small muted">문장이 자연스러워도 근거가 없을 수 있습니다.</span></p>
+          </div>
+        </div>
+      </details>
+
+      <section id="connect" class="card connect">
+        <h2>API 연결</h2>
+        <div class="profile-switch" role="radiogroup" aria-label="실행 환경">
+          <label><input type="radio" name="profile" value="colab" checked> <b>Colab</b> <span class="muted small">ngrok · vLLM</span></label>
+          <label><input type="radio" name="profile" value="local"> <b>로컬</b> <span class="muted small">내 PC Ollama</span></label>
+        </div>
+        <p id="profileHint" class="small muted"></p>
+        <form id="connForm" class="conn-grid" autocomplete="off">
+          <label>서버 주소 (/v1까지)
+            <input id="baseUrl" type="url" placeholder="https://xxxx.ngrok-free.app/v1" required>
+          </label>
+          <label>키
+            <input id="apiKey" type="password" placeholder="Colab의 GATEWAY_KEY" autocomplete="off">
+          </label>
+          <label>답변·판정 모델
+            <input id="model" list="modelList" placeholder="cyankiwi/Qwen3.5-4B-AWQ-4bit" required>
+            <datalist id="modelList"></datalist>
+          </label>
+          <button id="btnConnect" type="submit">연결 확인</button>
+        </form>
+        <div id="connStatus" class="conn-status">
+          <div><span class="dot" id="dotData"></span> 벡터스토어 <span id="txtData" class="muted">불러오는 중…</span></div>
+          <div><span class="dot" id="dotGen"></span> 답변 모델 <span id="txtGen" class="muted">확인 전</span></div>
+          <div><span class="dot" id="dotEmb"></span> 임베딩 <span id="txtEmb" class="muted">확인 전</span></div>
+        </div>
+        <p class="small muted">환경별로 주소와 모델명만 이 브라우저에 저장합니다. 키는 저장하지 않습니다.</p>
+      </section>
+
+      <section id="chat" class="chat" aria-live="polite"></section>
+
+      <form id="askForm" class="ask card">
+        <div class="examples" id="examples"></div>
+        <div class="ask-row">
+          <textarea id="question" rows="2" placeholder="예: Maya에서 스켈레탈 메시를 FBX로 익스포트하는 절차는?" required></textarea>
+          <div class="ask-btns">
+            <button id="btnAsk" type="submit">질문</button>
+            <button id="btnStop" type="button" class="danger" hidden>중지</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <aside class="col-side">
+      <section class="card side-card">
+        <div class="side-head">
+          <h2>검색 결과</h2>
+          <span id="sideFor" class="small muted"></span>
+        </div>
+        <div id="steps" class="steps"></div>
+        <div id="retrieval" class="retrieval"><p class="muted small">질문하면 상위 청크와 점수가 여기에 표시됩니다.</p></div>
+      </section>
+    </aside>
+  </main>
+
+  <aside id="settings" class="drawer" hidden>
+    <div class="drawer-inner">
+      <div class="drawer-head"><h2>설정</h2><button id="btnCloseSettings" class="ghost" type="button" aria-label="닫기">✕</button></div>
+
+      <h3>검색</h3>
+      <label>벡터 top-k
+        <select id="sVectorK"><option>5</option><option selected>10</option><option value="all">전체</option></select></label>
+      <label>BM25 추가 최대 개수
+        <select id="sBm25K"><option>0</option><option>3</option><option selected>5</option></select></label>
+      <label>결합 방식
+        <select id="sFusion"><option value="vector">벡터만</option><option value="concat" selected>이어 붙이기 (벡터+BM25)</option><option value="rrf">RRF</option></select></label>
+      <label>약한 근거 임계값 (벡터 1위 코사인)
+        <input id="sWeak" type="number" step="0.01" min="0" max="1" value="0.72"></label>
+      <fieldset><legend>메타데이터 필터</legend>
+        <span id="pageFilters"></span>
+        <label class="inline"><input type="checkbox" id="fCommon" checked> 공통</label>
+        <label class="inline"><input type="checkbox" id="fMaya" checked> Maya</label>
+      </fieldset>
+
+      <h3>프롬프트</h3>
+      <label>변형
+        <select id="sVariant"><option value="base">기본</option><option value="short">길이 제한 강화</option><option value="strictCite">인용 규칙 강화</option></select></label>
+      <label class="inline"><input type="checkbox" id="sThinkOff" checked> 생각 모드 끄기 (Qwen: enable_thinking=false)</label>
+
+      <h3>생성 엔진 (비교 실험용)</h3>
+      <p class="small muted">임베딩과 판정은 항상 게이트웨이를 사용합니다. 여기서는 답변 생성만 바꿉니다.</p>
+      <label>엔진
+        <select id="sEngine"><option value="gateway">게이트웨이 (기본)</option><option value="custom">다른 OpenAI 호환 서버</option></select></label>
+      <div id="customEngine" hidden>
+        <label>주소 (/v1까지) <input id="cBase" type="url" placeholder="http://localhost:11434/v1"></label>
+        <label>키 <input id="cKey" type="password" placeholder="ollama는 아무 값"></label>
+        <label>모델 <input id="cModel" placeholder="qwen3.5:2b"></label>
+      </div>
+
+      <h3>기록</h3>
+      <p class="small muted">답변·검색·판정·피드백 기록은 이 브라우저에만 저장됩니다.</p>
+      <div class="row">
+        <button id="btnExport" type="button">기록 내보내기 (JSON)</button>
+        <button id="btnClear" type="button" class="ghost">기록 지우기</button>
+      </div>
+      <p id="recCount" class="small muted"></p>
+    </div>
+  </aside>
+
+  <dialog id="modal" class="modal">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button class="ghost" id="modalClose" type="button" aria-label="닫기">✕</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

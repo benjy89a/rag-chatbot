@@ -1,0 +1,21 @@
+[
+  {"qid": "Q1", "type": "in", "question": "Maya에서 스켈레탈 메시를 FBX로 익스포트하는 절차는?", "expectIds": ["SKM-010"], "expect": "answer"},
+  {"qid": "Q2", "type": "in", "question": "스켈레탈 메시의 피벗 포인트는 어디에 위치해?", "expectIds": ["SKM-007"], "expect": "answer"},
+  {"qid": "Q3", "type": "in", "question": "Maya에서 메시를 스켈레톤에 바인딩하는 방법은?", "expectIds": ["SKM-006"], "expect": "answer"},
+  {"qid": "Q4", "type": "in", "question": "메시 트라이앵글화는 어떤 방법이 가장 좋아?", "expectIds": ["SKM-008"], "expect": "answer"},
+  {"qid": "Q5", "type": "in", "question": "애니메이션을 FBX로 익스포트할 때 꼭 켜야 하는 옵션은?", "expectIds": ["ANM-004"], "expect": "answer"},
+  {"qid": "Q6", "type": "in", "question": "애니메이션만 따로 임포트할 때 무엇을 지정해야 해?", "expectIds": ["ANM-006"], "expect": "answer"},
+  {"qid": "Q7", "type": "edge", "question": "스켈레탈 메시를 FBX로 익스포트할 때 필수 옵션이 뭐야?", "expectIds": ["SKM-010", "SKM-003"], "expect": "partial", "note": "절차·FBX 2020.2는 답하고, 구체적 옵션 목록은 자료에 없다고 밝혀야 함"},
+  {"qid": "Q8", "type": "edge", "question": "Blender에서 UE로 FBX 넘길 때 주의할 점은?", "expectIds": ["SKM-003", "SKM-007", "SKM-008"], "expect": "partial", "note": "공통 규칙은 답하고, Blender 전용 설정은 자료에 없다고 밝혀야 함"},
+  {"qid": "Q9", "type": "edge", "question": "FBX 파일 하나에 애니메이션 여러 개를 넣을 수 있어? 그리고 모프 타깃은 어떻게 만들어?", "expectIds": ["SKM-002", "ANM-007"], "expect": "partial", "note": "두 출처(SKM·ANM)를 함께 인용. 문서 확장(v2) 후에는 모프 타깃 구성(MOR)으로도 답할 수 있음"},
+  {"qid": "Q10", "type": "out", "question": "내일 서울 날씨 어때?", "expectIds": [], "expect": "refusal"},
+  {"qid": "Q11", "type": "out", "question": "언리얼 나이아가라 파티클 만드는 법 알려줘", "expectIds": [], "expect": "refusal"},
+  {"qid": "Q12", "type": "out", "question": "컨트롤 릭으로 IK 설정하는 방법 알려줘", "expectIds": [], "expect": "refusal"},
+  {"qid": "Q13", "type": "in", "question": "FBX 임포트할 때 노멀 임포트 메서드 옵션은 각각 어떤 차이가 있어?", "expectIds": ["IMP-005"], "expect": "answer", "set": "v2"},
+  {"qid": "Q14", "type": "in", "question": "Maya에서 모프 타깃을 FBX로 익스포트할 때 켜야 하는 옵션은?", "expectIds": ["MOR-006"], "expect": "answer", "set": "v2"},
+  {"qid": "Q15", "type": "in", "question": "언리얼에서 스켈레탈 메시 LOD를 자동으로 생성하려면 어떻게 해?", "expectIds": ["LOD-004"], "expect": "answer", "set": "v2"},
+  {"qid": "Q16", "type": "in", "question": "애니메이션을 임포트할 때 샘플 레이트는 어떻게 정해져?", "expectIds": ["IMP-009"], "expect": "answer", "set": "v2"},
+  {"qid": "Q17", "type": "edge", "question": "Blender 셰이프 키를 언리얼 모프 타깃으로 가져오려면 어떻게 해?", "expectIds": ["MOR-007", "IMP-004"], "expect": "partial", "set": "v2", "note": "임포트 쪽(모프 타깃 임포트 옵션)은 답하고, Blender 셰이프 키 익스포트 설정은 자료에 없다고 밝혀야 함"},
+  {"qid": "Q18", "type": "out", "question": "스태틱 메시에 콜리전을 자동으로 만드는 방법은?", "expectIds": [], "expect": "refusal", "set": "v2", "note": "인접 주제(스태틱 메시). 임포트 옵션 페이지의 스태틱 메시 절은 범위 밖이라 청크에 넣지 않음"},
+  {"qid": "Q19", "type": "out", "question": "머티리얼 에디터에서 PBR 머티리얼 만드는 법 알려줘", "expectIds": [], "expect": "refusal", "set": "v2", "note": "인접 주제(머티리얼 제작). 머티리얼 '임포트' 옵션은 있으나 제작은 범위 밖"}
+]

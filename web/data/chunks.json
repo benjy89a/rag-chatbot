@@ -1,0 +1,578 @@
+[
+  {
+    "id": "SKM-001",
+    "page": "SKM",
+    "section": "개요",
+    "dcc": "common",
+    "text": "FBX 임포트 파이프라인의 스켈레탈 메시 지원은 게임에서 사용할 애니메이팅된 메시를 3D 애플리케이션에서 언리얼 엔진으로 가져오는 간소화된 워크플로를 제공합니다. 메시뿐만 아니라 애니메이션 및 모프 타깃도 FBX 포맷을 사용하여 모두 같은 파일로 전송할 수 있습니다. 또한 3D 애플리케이션에서 이러한 메시에 적용된 머티리얼에 사용하는 텍스처(디퓨즈 및 노멀 맵만 해당)도 임포트되고 머티리얼이 자동으로 생성되어 임포트된 메시에 적용됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-002",
+    "page": "SKM",
+    "section": "지원 기능",
+    "dcc": "common",
+    "text": "FBX를 사용한 스켈레탈 메시 임포트에서 지원되는 기능은 다음과 같습니다: 텍스처를 포함한 머티리얼, 애니메이션, 모프 타깃, 다수의 UV 세트, 스무딩 그룹, 버텍스 컬러, LOD. 현재 각 스켈레탈 메시당 하나의 애니메이션만 단일 파일로 임포트될 수 있습니다. 다수의 모프 타깃은 하나의 파일로 스켈레탈 메시에 전송할 수 있습니다. 스켈레탈 메시용 버텍스 컬러(한 세트만 해당)는 FBX 파이프라인을 사용하여 전송할 수 있으며 특별한 구성이 필요하지 않습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-003",
+    "page": "SKM",
+    "section": "FBX 버전",
+    "dcc": "common",
+    "text": "언리얼 엔진 FBX 임포트 파이프라인은 FBX 2020.2를 사용합니다. 익스포트하는 동안 다른 버전을 사용하는 경우 호환되지 않을 수도 있습니다. 문서에서 에셋 임포트(Import Asset) 버튼을 사용하도록 안내하는 경우에는 OS의 파일 브라우저에서 FBX 파일을 클릭하여 드래그해도 됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-004",
+    "page": "SKM",
+    "section": "단일 메시와 멀티 파트 메시",
+    "dcc": "common",
+    "text": "스켈레탈 메시는 하나의 연속적인 메시로 구성되거나 모두 동일한 스켈레톤으로 스킨 처리된 여러 개의 분리된 메시로 구성될 수 있습니다. 다수의 메시를 사용하면 개별 파트에 LOD를 다르게 적용하고 각 파트를 별도로 익스포트하여 모듈형 캐릭터 시스템에서 사용할 수 있습니다. 스켈레탈 메시를 이 같은 방식으로 만들어도 퍼포먼스에 미치는 영향은 없습니다. 개별 파트는 언리얼 에디터로 임포트될 때 모두 결합됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#단일메시와멀티파트메시",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-005",
+    "page": "SKM",
+    "section": "리깅 / 스켈레톤",
+    "dcc": "maya",
+    "text": "리깅(rigging)은 메시를 본/조인트의 스켈레탈 계층구조에 바인딩하는 것을 가리킵니다. 이를 통해 기반 스켈레톤의 본/조인트가 메시 버텍스에 영향을 미치면서 움직일 때 마다 이를 디폼할 수 있습니다. Maya에서는 조인트 툴(Joint Tool)을 사용하여 스켈레탈 메시의 스켈레톤을 생성합니다. Maya 도움말을 확인하면 이러한 주제에 대한 정보를 쉽게 얻을 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#리깅",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-006",
+    "page": "SKM",
+    "section": "바인딩",
+    "dcc": "maya",
+    "text": "Maya에서 메시는 스무드 바인딩(Smooth Bind) 명령을 사용하여 스켈레톤에 바인딩되어야 합니다. 이 프로세스는 스켈레탈 메시가 하나의 연속적인 메시로 구성되었든 다수의 메시 파트로 구성되었든 동일합니다. 바인딩할 메시를 선택합니다. Shift를 누른 상태로 스켈레톤의 루트 조인트를 선택합니다. 스무드 바인드를 스킨(Skin) > 스킨 바인딩(Bind Skin) 메뉴에서 선택합니다. 이제 메시의 버텍스 가중치를 각 본에 대해 조정하여 어떤 버텍스가 어떤 조인트에 어느 정도 영향을 받는지 정할 수 있습니다. 이는 페인트 스킨 가중치 툴(Paint Skin Weights Tool)을 사용하거나 기타 선호하는 방식으로 수행할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#바인딩",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-007",
+    "page": "SKM",
+    "section": "피벗 포인트",
+    "dcc": "common",
+    "text": "언리얼 엔진에서 메시의 피벗 포인트(pivot point)는 트랜스포메이션(이동, 회전, 스케일)이 수행될 중심 포인트를 결정합니다. 스켈레탈 메시의 피벗 포인트는 항상 스켈레톤의 루트 본/조인트에 위치합니다. 즉, 스켈레톤의 루트가 씬에서 어디에 있든 무관합니다. 3D 모델링 애플리케이션에서 익스포트할 때 피벗 포인트는 마치 원점(0,0,0)에 있는 것처럼 취급됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#피벗포인트",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-008",
+    "page": "SKM",
+    "section": "트라이앵글화",
+    "dcc": "common",
+    "text": "그래픽 하드웨어는 트라이앵글만 처리하므로 언리얼 엔진에서 메시는 반드시 트라이앵글화되어야 합니다. 메시를 트라이앵글화하는 방법에는 여러 가지가 있습니다. 메시를 트라이앵글로만 모델링 - 가장 좋은 솔루션입니다. 최종 결과에 가장 많은 컨트롤을 제공합니다. 3D 앱에서 메시 트라이앵글화 - 좋은 솔루션입니다. 익스포트 전에 수정 작업을 수행할 수 있습니다. 임포터를 통해 메시 트라이앵글화 - 양호한 솔루션입니다. 수정 작업은 불가능하지만 단순 메시에서는 잘 작동합니다. FBX 익스포터를 통해 메시 트라이앵글화 - 양호한 솔루션입니다. 수정 작업은 불가능하지만 단순 메시에서는 잘 작동합니다. 참고: FBX 익스포터로 메시를 트라이앵글화할 때 '일치하지 않는 트라이앵글 분할(Split Non-Matching Triangles)'이 체크되어 있으면 완전히 랜덤하게 스무딩됩니다. 3D 애플리케이션에서 메시를 수동으로 트라이앵글화하면서 에지의 방향과 배치를 제어하는 것이 가장 좋습니다. 자동으로 트라이앵글화하면 원치 않는 결과가 발생할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#트라이앵글화",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-009",
+    "page": "SKM",
+    "section": "머티리얼",
+    "dcc": "common",
+    "text": "외부 애플리케이션에서 모델링된 메시에 적용된 머티리얼은 메시와 함께 익스포트된 다음 언리얼 엔진으로 임포트됩니다. 이렇게 하면 텍스처를 별도로 언리얼 엔진으로 임포트할 필요가 없고 머티리얼을 생성하여 적용하지 않아도 되기 때문에 프로세스가 간소화됩니다. 이러한 머티리얼은 특별한 방식으로 구성되어야 합니다. 특히 메시에 다수의 머티리얼이 있거나 메시에서 머티리얼의 순서가 중요한 경우에 그렇습니다(예: 머티리얼 0은 바디, 머티리얼 1은 머리인 캐릭터 모델). 익스포트를 위해 머티리얼을 구성하는 방법에 대한 자세한 내용은 FBX 머티리얼 파이프라인 페이지를 참고하세요.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#머티리얼",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-010",
+    "page": "SKM",
+    "section": "3D 애플리케이션에서 메시 익스포트하기",
+    "dcc": "maya",
+    "text": "스켈레탈 메시는 개별적으로 익스포트하거나 다수의 메시를 단일 FBX 파일로 익스포트할 수 있습니다. 임포트 파이프라인은 여러 스켈레탈 메시를 대상 패키지에서 여러 에셋으로 분리합니다. Maya에서는 뷰포트에서 익스포트할 메시 및 조인트를 선택합니다. 파일 메뉴에서 선택 익스포트를 선택합니다. 선택과 무관하게 씬에 있는 모든 것을 익스포트하려면 모두 익스포트를 선택합니다. FBX 익스포트 대화창에서 메시를 익스포트할 위치와 FBX 파일의 이름을 선택하고 적절한 옵션을 설정한 후 버튼을 클릭하여 메시를 포함하는 FBX 파일을 생성합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#3d애플리케이션에서메시익스포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-011",
+    "page": "SKM",
+    "section": "메시 임포트",
+    "dcc": "common",
+    "text": "콘텐츠 브라우저에서 임포트할 FBX 파일을 찾아서 선택합니다. 임포트된 에셋의 임포트 경로는 임포트 도중 콘텐츠 브라우저의 현재 위치에 따라 달라집니다. 따라서 임포트하기 전에 적절한 폴더로 이동해야 합니다. FBX 임포트 옵션(FBX Import Options) 대화창에서 적절한 세팅을 선택합니다. 기존 스켈레톤을 공유하지 않는 메시를 임포트할 때는 디폴트 세팅으로도 충분합니다. 모든 세팅에 대한 자세한 내용은 FBX 임포트 대화창 섹션을 참고하세요. 임포트되는 스켈레탈 메시가 기존 스켈레톤을 공유하는 경우 스켈레톤 선택(Select Skeleton) 드롭다운 메뉴를 클릭하고 목록에서 스켈레톤 에셋을 선택합니다. 페르소나에서 임포트된 메시를 보면 프로세스가 성공적이었는지 확인할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#메시임포트",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-012",
+    "page": "SKM",
+    "section": "LOD 구성",
+    "dcc": "common",
+    "text": "스켈레탈 메시는 게임 내에서 레벨 오브 디테일(LOD)을 사용하여 메시가 카메라에서 멀어질 때의 영향을 제한할 수 있습니다. 일반적으로 LOD는 디테일 수준이 가장 높은 베이스 메시부터 디테일 수준이 가장 낮은 LOD 메시까지 복잡도가 다양한 모델을 생성하여 처리됩니다. 이는 동일한 피벗 포인트로 동일한 공간을 차지하도록 정렬되어야 하며 모두 동일한 스켈레톤에 스킨을 입혀야 합니다. 각 파트는 나머지 메시와 독립된 LOD를 가질 수 있습니다. 각 LOD 메시에는 완전히 다른 머티리얼이 할당될 수 있으며 머티리얼의 양도 달라질 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#lod구성",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-013",
+    "page": "SKM",
+    "section": "LOD 그룹과 LOD 익스포트하기",
+    "dcc": "maya",
+    "text": "Maya에서는 모든 메시(베이스와 LOD)를 베이스 LOD부터 마지막 LOD까지 순서대로 선택합니다. 이렇게 해야 복잡도 순서대로 적절히 추가됩니다. 그런 다음 편집(Edit) 메뉴에서 레벨 오브 디테일 > 그룹 명령을 선택합니다. 메시가 모두 LOD 그룹으로 그룹화됩니다. 멀티 파트 스켈레탈 메시는 LOD를 포함하는 개별적인 각 파트에 LOD 그룹이 생성된다는 것만 다릅니다. 스켈레탈 메시 LOD를 익스포트하려면 익스포트할 LOD 그룹과 조인트를 선택하고, 베이스 메시에 사용된 것과 동일한 익스포트 단계를 따릅니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#lod익스포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-014",
+    "page": "SKM",
+    "section": "LOD 임포트",
+    "dcc": "common",
+    "text": "스켈레탈 메시 LOD는 메시 디테일(Mesh Details) 패널에 있는 LOD 세팅(LOD Settings)의 페르소나(Persona)에서 손쉽게 임포트할 수 있습니다. LOD를 적용할 스켈레탈 메시를 페르소나에서 열고 메시(Mesh) 탭으로 이동합니다. 메시 디테일 패널에서 LOD 세팅 섹션을 찾아 LOD 임포트(LOD Import) 옵션을 클릭합니다. 각 LOD에서 화면 크기(Screen Size) 세팅은 LOD를 사용할 시점을 나타냅니다. 적은 수를 사용하면 더 멀리 떨어져야 LOD를 사용하며 큰 수를 사용하면 보다 가까울 때 LOD를 사용합니다. LOD를 임포트하거나 추가할 때 감소 세팅(Reduction Settings)을 LOD에 맞게 조정할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#lod임포트",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-015",
+    "page": "SKM",
+    "section": "언리얼 에디터에서 FBX로 익스포트하기",
+    "dcc": "common",
+    "text": "앞서 언리얼 에디터로 임포트한 스켈레탈 메시를 콘텐츠 브라우저 내에서 다시 FBX 파일로 익스포트할 수 있습니다. 쿠킹된 패키지의 에셋은 쿠킹된 소스 데이터가 익스포트 프로세스에 필요하므로 익스포트할 수 없습니다. 콘텐츠 브라우저에서 익스포트할 스켈레탈 메시를 선택합니다. 스켈레탈 메시를 우클릭하고 에셋 액션(Asset Actions) > 익스포트를 선택합니다. 파일 브라우저가 열리면 익스포트할 파일의 위치와 이름을 선택합니다. 참고: FBX 파일(*.FBX)이 파일 타입으로 선택되었는지 확인하세요.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#언리얼에디터에서fbx로임포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "SKM-016",
+    "page": "SKM",
+    "section": "피직스 에셋 / 애니메이션 / 모프 타깃",
+    "dcc": "common",
+    "text": "피직스 에셋 툴(Physics Asset Tool, PhAT)을 사용하는 방법에 대한 자세한 내용은 피직스 에셋 툴 사용자 문서를 참고하세요. FBX 콘텐츠 파이프라인을 사용한 애니메이션 생성 및 임포트에 대한 자세한 내용은 FBX 애니메이션 파이프라인 페이지를 참고하세요. FBX 콘텐츠 파이프라인을 사용한 모프 타깃 생성 및 임포트에 대한 자세한 내용은 FBX 모프 타깃 파이프라인 페이지를 참고하세요.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.4#피직스에셋",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ANM-001",
+    "page": "ANM",
+    "section": "개요",
+    "dcc": "common",
+    "text": "FBX 임포트 파이프라인의 애니메이션 지원은 게임에서 사용할 스켈레탈 메시 애니메이션을 3D 애플리케이션에서 언리얼로 가져오는 단순한 워크플로를 제공합니다. 현재 각 스켈레탈 메시 당 하나의 애니메이션만 단일 파일로 익스포트/임포트될 수 있습니다. 언리얼 엔진 FBX 임포트 파이프라인은 FBX 2020.2를 사용합니다. 익스포트하는 동안 다른 버전을 사용하는 경우 호환되지 않을 수도 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ANM-002",
+    "page": "ANM",
+    "section": "명명하기",
+    "dcc": "common",
+    "text": "FBX 포맷을 사용하여 언리얼로 애니메이션을 임포트할 때 애니메이션 시퀀스는 파일 이름과 동일하게 명명됩니다. 스켈레탈 메시와 함께 애니메이션을 임포트할 때 생성되는 애니메이션 시퀀스는 애니메이션 시퀀스의 루트 본 이름으로 명명됩니다. 임포트 프로세스가 완료된 뒤 콘텐츠 브라우저에서 쉽게 이름을 변경할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.4#명명하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ANM-003",
+    "page": "ANM",
+    "section": "애니메이션 생성하기",
+    "dcc": "common",
+    "text": "애니메이션은 단일 스켈레탈 메시에 고유하거나 각 스켈레탈 메시가 동일한 스켈레톤을 사용하는 경우 여러 스켈레탈 메시에 재사용될 수 있습니다. FBX 파이프라인을 사용하여 애니메이션을 만들어서 언리얼로 임포트할 때는 스켈레톤만 애니메이팅하면 됩니다. 메시를 스켈레톤에 바인딩하는 것은 선택 사항이지만, 그렇게 하면 애니메이션 도중 메시 디포밍 방식을 볼 수 있어서 애니메이션 생성 프로세스가 훨씬 쉬워집니다. 익스포트 시에는 스켈레톤만 필요합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.4#애니메이션생성하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ANM-004",
+    "page": "ANM",
+    "section": "3D 앱에서 애니메이션 익스포트하기",
+    "dcc": "maya",
+    "text": "애니메이션은 스켈레탈 메시 당 하나의 애니메이션마다 단일 파일로 개별 익스포트되어야 합니다. 이 스켈레톤에 바인딩된 메시는 애니메이션 익스포트에 그 자체로 꼭 필요한 것은 아닙니다. Maya에서는 뷰포트로 익스포트할 조인트를 선택합니다. 파일 메뉴에서 선택 익스포트를 선택합니다. 선택과 무관하게 씬에 있는 모든 것을 익스포트하려면 모두 익스포트를 선택합니다. FBX 파일이 애니메이션을 익스포트할 위치와 이름을 선택하고 FBX 익스포트 대화창에서 알맞은 옵션을 설정합니다. 애니메이션 익스포트를 위해 애니메이션 체크박스를 활성화해야 합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.4#3d앱에서애니메이션익스포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ANM-005",
+    "page": "ANM",
+    "section": "스켈레탈 메시가 있는 애니메이션 임포트",
+    "dcc": "common",
+    "text": "FBX 애니메이션 임포트 파이프라인을 사용하면 스켈레탈 메시와 애니메이션을 한꺼번에 임포트하거나 하나만 개별적으로 임포트할 수 있습니다. 스켈레탈 메시와 함께 임포트할 때는 콘텐츠 브라우저에서 FBX 파일을 선택하고 FBX 임포트 옵션(FBX Import Options) 대화창에서 적절한 세팅을 선택합니다. 프로세스 성공 시 결과 메시, 애니메이션(애니메이션 시퀀스), 머티리얼, 텍스처가 콘텐츠 브라우저에 표시됩니다. 애니메이션을 저장할 애니메이션 시퀀스가 기본으로 스켈레톤의 루트 본을 따라 명명되어 생성된 것을 볼 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.4#애니메이션임포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ANM-006",
+    "page": "ANM",
+    "section": "개별 애니메이션 임포트",
+    "dcc": "common",
+    "text": "애니메이션을 임포트하려면 우선 애니메이션을 임포트할 애니메이션 시퀀스가 필요합니다. 애니메이션 시퀀스는 콘텐츠 브라우저를 통해 생성되거나 애니메이션 시퀀스 에디터에서 직접 생성될 수 있습니다. 애니메이션만 따로 임포트할 때는 기존 스켈레톤을 지정해야 합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.4#애니메이션임포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ANM-007",
+    "page": "ANM",
+    "section": "단일 FBX 파일의 다수 애니메이션",
+    "dcc": "common",
+    "text": "언리얼 에디터는 단일 FBX 파일에서 다수의 애니메이션을 임포트하도록 지원합니다. 그러나 상당수의 DCC 툴(3ds Max 및 Maya 등)에서는 현재 다수의 애니메이션을 하나의 파일에 저장할 수 없습니다. 지원되는 애플리케이션(Motion Builder 등)에서 익스포트하는 경우 언리얼은 해당 파일에 들어 있는 애니메이션을 모두 임포트합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.4#애니메이션임포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ANM-008",
+    "page": "ANM",
+    "section": "불균등 스케일 애니메이션",
+    "dcc": "common",
+    "text": "언리얼 에디터는 불균등 스케일 애니메이션을 지원합니다. 애니메이션을 임포트할 때 스케일이 있는 경우 추가 옵션을 설정하지 않아도 이를 임포트합니다. 메모리상의 이유로 엔진은 모든 애니메이션에 대한 스케일을 저장하지 않으며 스케일이 1이 아닌 경우에만 저장합니다. 추가 정보와 비디오 샘플은 스켈레탈 메시 애니메이션 페이지를 참고하세요.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.4#애니메이션임포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "OVR-001",
+    "page": "OVR",
+    "section": "FBX 콘텐츠 파이프라인 개요",
+    "dcc": "common",
+    "text": "언리얼 엔진은 프로젝트에 콘텐츠를 임포트하기 위한 다양한 파일 포맷을 지원합니다. FBX는 Autodesk 소유의 유연한 파일 포맷으로, DCC(Digital Content Creation) 애플리케이션 간의 상호 운용성을 제공합니다. Autodesk Motionbuilder 같은 애플리케이션은 이 포맷을 기본적으로 지원합니다. Autodesk Maya, Autodesk 3ds Max, Blender 같은 다른 애플리케이션은 FBX 플러그인으로 이 포맷을 지원합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-content-pipeline?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "OVR-002",
+    "page": "OVR",
+    "section": "FBX 임포트 파이프라인의 이점",
+    "dcc": "common",
+    "text": "다른 임포트 방법과 비교했을 때 언리얼 FBX 임포트 파이프라인의 이점은 다음과 같습니다. 스태틱 메시, 스켈레탈 메시, 애니메이션 및 모프 타깃에 대해 동일한 파일 포맷을 사용합니다. 한 번의 임포트 작업으로 여러 LOD와 모프/블렌드셰이프를 임포트합니다. 머티리얼과 텍스처 에셋을 임포트하고 스태틱 메시에 자동으로 적용합니다. 언리얼 엔진 FBX 임포트 파이프라인은 FBX 2020.2 를 사용합니다. 익스포트하는 동안 다른 버전을 사용하는 경우 호환되지 않을 수도 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-content-pipeline?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-001",
+    "page": "IMP",
+    "section": "FBX 임포트 옵션 개요",
+    "dcc": "common",
+    "text": "FBX 파일을 언리얼 엔진 4로 임포트하는 것은 비교적 단순하지만 임포트되는 에셋을 미세조정할 때 몇 가지 옵션을 사용할 수 있습니다. 이 문서에서는 그 옵션을 다룹니다. 콘텐츠 브라우저 를 통해 FBX 파이프라인으로 콘텐츠를 임포트할 때 FBX 임포트 옵션(FBX Import Options) 대화창이 표시됩니다. 임포터는 임포트하려는 파일을 자동 탐지하고 인터페이스를 그에 따라 조정합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-002",
+    "page": "IMP",
+    "section": "스켈레탈 메시 옵션 — 메시·스켈레톤",
+    "dcc": "common",
+    "text": "FBX를 사용하여 스켈레탈 메시 를 임포트할 때 사용 가능한 옵션은 아래와 같습니다. 스켈레탈 메시: 스켈레탈 메시에서 이것을 비활성화하면 임포터가 FBX 파일을 스태틱 메시로 임포트하려고 시도합니다. 메시 임포트: 메시 임포트 여부입니다. 스켈레탈 메시를 임포트할 때 애니메이션만 임포트할 수 있습니다. 콘텐츠 타입 임포트(Import Content Type): 임포트하는 메시 콘텐츠 타입입니다. 스켈레톤(Skeleton): 스켈레탈 메시가 타기팅할 스켈레톤입니다. 기존 스켈레톤이 선택되지 않으면 임포트되는 스켈레탈 메시로부터 새 스켈레톤을 생성합니다. 스켈레탈 메시에 Skeleton 이 붙어서 새 스켈레톤의 이름이 됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#스켈레탈메시옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-003",
+    "page": "IMP",
+    "section": "스켈레탈 메시 옵션 — 버텍스 컬러·레퍼런스 포즈",
+    "dcc": "common",
+    "text": "버텍스 컬러 임포트 옵션(Vertex Color Import Options): 활성화한 경우, 기존 메시의 버텍스 컬러가 FBX 파일의 버텍스 컬러로 대체됩니다. 에디터에서 메시 페인트 툴로 페인팅된 버텍스 컬러를 보존하려면 이 옵션을 비활성화하세요. 버텍스 오버라이드 컬러: '버텍스 컬러 임포트' 옵션이 오버라이드로 설정되어 있으면 이 옵션에서 오버라이드 컬러를 지정합니다. 스켈레톤 레퍼런스 포즈 업데이트(Update Skeleton Reference Pose): 활성화한 경우, 임포트되는 스켈레탈 메시/애니메이션에서 스켈레톤 에셋의 레퍼런스 포즈를 임포트되는 FBX 파일의 레퍼런스 포즈로 업데이트합니다. T0를 레퍼런스 포즈로 사용(Use T0As Ref Pose): 활성화한 경우, 애니메이션 트랙의 첫 프레임(프레임 0)이 스켈레탈 메시의 레퍼런스 포즈를 대체합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#스켈레탈메시옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-004",
+    "page": "IMP",
+    "section": "스켈레탈 메시 옵션 — 스무딩·모프 타깃·LOD",
+    "dcc": "common",
+    "text": "스무딩 그룹 보존(Preserve Smoothing Group): 활성화한 경우, 스무딩 그룹이 일치하지 않는 트라이앵글은 물리적으로 분리되어 공유 버텍스를 복제합니다. 본 계층구조의 메시 임포트(Import Meshes in Bone Hierarchy): 활성화한 경우, 본 계층구조에 중첩된 메시를 본으로 변환하지 않고 임포트합니다. 모프 타깃 임포트(Import Morph Targets): 활성화한 경우, 모프 타깃이 FBX 파일에서 스켈레탈 메시와 함께 임포트됩니다. 메시 LOD 임포트: 활성화한 경우, 파일에 정의된 LOD로부터 언리얼 메시에 대한 LOD 모델을 생성합니다. 그렇지 않으면 LOD 그룹의 베이스 메시만 임포트됩니다. 스켈레탈 메시의 경우 LOD 모델을 동일한 스켈레톤 또는 다른 스켈레톤으로 스킨 처리할 수 있습니다. LOD 모델이 다른 스켈레톤으로 스킨 처리하는 경우 언리얼 LOD 요건을 충족해야 합니다. FBX 임포터가 루트 본을 자동으로 이름을 변경하기 때문에 예외적으로 루트 본의 이름은 달라도 됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#스켈레탈메시옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-005",
+    "page": "IMP",
+    "section": "스켈레탈 메시 옵션 — 노멀 임포트 메서드",
+    "dcc": "common",
+    "text": "노멀 임포트 메서드: 노멀이 처리되는 방식을 제어합니다. 옵션은 다음과 같습니다. - 노멀 계산(Compute Normals): 엔진이 노멀 및 탄젠트를 계산합니다. 스무딩 그룹 및 노멀 정보는 FBX 정보에서 버려집니다. - 노멀 임포트(Import Normals): 노멀은 FBX 파일에서 임포트되고 탄젠트는 엔진이 계산합니다. - 노멀 및 탄젠트 임포트(Import Normals and Tangents): 노멀과 탄젠트가 FBX 파일에서 임포트되며 엔진은 아무것도 계산하지 않습니다. 노멀 생성 메서드: 이 옵션은 MikkTSpace 또는 내장 노멀 생성 메서드 중에서 선택합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#스켈레탈메시옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-006",
+    "page": "IMP",
+    "section": "스켈레탈 메시 옵션 — 피직스 에셋",
+    "dcc": "common",
+    "text": "피직스 에셋 생성(Create PhysicsAsset): 활성화한 경우, 임포트된 스켈레탈 메시에 대한 새 피직스 에셋을 생성합니다. 피직스 에셋은 대부분 스피어(캡슐/SphrL 오브젝트가 될 루트는 예외)으로 구성되며, 컨스트레인트는 모든 회전 축에서 완전히 자유롭고 위치 축에서는 완전히 고정됩니다. 피직스 에셋 선택(Select PhysicsAsset): 피직스 에셋 생성이 비활성화한 경우, 기존의 피직스 에셋을 선택하거나 없음(none) 을 선택하여 스켈레탈 메시를 피직스 에셋과 연결하지 않을 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#스켈레탈메시옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-007",
+    "page": "IMP",
+    "section": "애니메이션 옵션 — 스켈레톤·애니메이션 임포트",
+    "dcc": "common",
+    "text": "FBX를 사용하여 애니메이션을 임포트할 때 사용 가능한 옵션은 아래와 같습니다. 스켈레톤: 스켈레탈 메시가 타기팅할 스켈레톤입니다. 기존 스켈레톤이 선택되지 않으면 임포트되는 스켈레탈 메시로부터 새 스켈레톤을 생성합니다. 스켈레탈 메시에 Skeleton 이 붙어서 새 스켈레톤의 이름이 됩니다. 애니메이션 임포트(Import Animations): 활성화한 경우, 애니메이션이 FBX 파일에서 스켈레탈 메시와 함께 임포트됩니다. 애니메이션의 이름을 텍스트 박스에 입력하여 디폴트 이름을 오버라이드할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#애니메이션옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-008",
+    "page": "IMP",
+    "section": "애니메이션 옵션 — 애니메이션 길이·프레임 범위",
+    "dcc": "common",
+    "text": "애니메이션 길이(Animation Length) - 익스포트된 시간(Exported Time): 익스포트 시의 정의에 따라 애니메이션 프레임을 임포트합니다. - 애니메이팅된 시간(Animated Time): 애니메이션이 있는 프레임 범위를 임포트합니다. 익스포트된 범위가 FBX 파일의 실제 애니메이션보다 긴 경우 유용할 수 있습니다. - 범위 설정(Set Range): 임포트할 애니메이션의 시작과 끝 프레임을 정의할 수 있습니다. 프레임 임포트 범위(Frame Import Range) - 최소(Min): 애니메이션 길이에서 범위 설정 이 사용되면 임포트할 애니메이션의 시작 프레임을 설정할 수 있습니다. - 최대(Max): 애니메이션 길이에서 범위 설정 이 사용되면 임포트할 애니메이션의 끝 프레임을 설정할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#애니메이션옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-009",
+    "page": "IMP",
+    "section": "애니메이션 옵션 — 샘플 레이트",
+    "dcc": "common",
+    "text": "디폴트 샘플 레이트 사용(Use Default Sample Rate): true 인 경우 디폴트 샘플 레이트인 30fps가 애니메이션에 사용됩니다. 체크 해제되면 시스템이 FBX 파일로부터 샘플 레이트를 결정합니다. 커스텀 샘플 레이트(Custom Sample Rate): 지정된 샘플 레이트로 FBX 애니메이션 데이터를 샘플링합니다. 0으로 설정하면 최적의 샘플 레이트가 자동으로 결정됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#애니메이션옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-010",
+    "page": "IMP",
+    "section": "애니메이션 옵션 — 커스텀 어트리뷰트·커브",
+    "dcc": "common",
+    "text": "커스텀 어트리뷰트 임포트(Import Custom Attribute): 활성화한 경우, 커스텀 어트리뷰트를 애니메이션 내에서 커브로 임포트합니다. 애니메이션 임포트를 활성화해야 합니다. 기존 커스텀 어트리뷰트 커브 삭제(Delete Existing Custom Attribute Curves): true인 경우, 리임포트 시 모든 이전 커스텀 어트리뷰트 커브를 삭제합니다. 본 트랙 임포트(Import Bone Track): 본 트랜스폼 트랙을 임포트합니다. false인 경우 본 트랜스폼 트랙을 버립니다. (커브만 있는 애니메이션에 유용합니다) 머티리얼 커브 타입 설정(Set Material Curve Type): true 인 경우 모든 커스텀 어트리뷰트에 머티리얼 커브 타입을 설정합니다. 머티리얼 커브 접미사(Material Curve Suffixes): 커스텀 어트리뷰트를 사용하여 머티리얼 커브 타입에 대한 접미사를 지정합니다. 머티리얼 커브 타입 설정이 true 인지 여부와 무관합니다. 중복 키 제거(Remove Redundant Keys): 커스텀 어트리뷰트를 커브로 임포트할 때 중복 키가 제거됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#애니메이션옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-011",
+    "page": "IMP",
+    "section": "애니메이션 옵션 — 모프 타깃 커브·로컬 트랜스폼·이름",
+    "dcc": "common",
+    "text": "기존 모프 타깃 커브 삭제(Delete Existing Morph Target Curves): 활성화한 경우, 기존 모프 타깃을 삭제합니다. 이 세팅은 메시를 리임포트할 때만 사용되며 스켈레탈 메시 에디터의 리임포트 세팅 탭에서 설정 가능합니다. 0 값으로 커브를 임포트하지 않음(Do not import curves with 0 values): 커스텀 어트리뷰트 또는 모프 타깃을 커브로 임포트할 때 값이 0뿐이면 임포트하지 않습니다. 평가할 추가 커브를 더하지 않기 위한 것입니다. 로컬 트랜스폼 보존(Preserve Local Transform): 엔진이 트랜스폼을 계산하고 누적하는 방식은 다릅니다. 글로벌 트랜스폼을 계산한 다음 로컬 트랜스폼을 계산합니다. 일부 경우 이는 3DS Max 또는 불균등 스케일을 사용하는 애니메이션에 영향을 미칠 수 있습니다. 애니메이션 이름 오버라이드(Override Animation Name): 애니메이션에 할당할 이름입니다. 입력하지 않으면 명명 규칙이 사용됩니다. 애니메이션 임포트를 활성화해야 합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#애니메이션옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-012",
+    "page": "IMP",
+    "section": "트랜스폼 옵션",
+    "dcc": "common",
+    "text": "FBX를 사용하여 스태틱 또는 스켈레탈 메시 에셋을 임포트할 때 사용 가능한 옵션은 아래와 같습니다. 이동 임포트(Import Translation): 메시가 임포트될 때 XYZ 축을 따라 이동하게 합니다. 월드 원점으로부터의 오프셋을 임포트할 때 메시의 위치가 됩니다. 회전 임포트(Import Rotation): 메시가 임포트될 때 XYZ 축을 따라 회전하게 합니다. 균등 스케일 임포트(Import Uniform Scale): 메시가 임포트될 때 균등하게 스케일 조절되게 합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#트랜스폼",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-013",
+    "page": "IMP",
+    "section": "기타 옵션 — 좌표계·단위 변환",
+    "dcc": "common",
+    "text": "FBX를 사용하여 스태틱 또는 스켈레탈 메시 에셋을 임포트할 때 사용 가능한 기타 옵션은 아래와 같습니다. 씬 변환(Convert Scene): 씬을 FBX 좌표계에서 UE4 좌표계로 변환합니다. 전방 X축 강제(Force Front XAxis): 씬을 FBX 좌표계에서 -Y 대신 전방 X축을 사용하는 UE4 좌표계로 변환합니다. 씬 유닛 변환(Convert Scene Unit): 씬을 FBX 측정 유닛에서 UE4의 측정 유닛인 센티미터로 변환합니다. 전체 이름 오버라이드(Override Full Name): 스트링 'Name' 필드를 메시의 전체 이름으로 사용합니다. 이 옵션은 씬에 메시가 하나일 때만 작동합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#기타",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-014",
+    "page": "IMP",
+    "section": "머티리얼 옵션 — 위치 검색",
+    "dcc": "common",
+    "text": "FBX를 사용하여 머티리얼을 임포트할 때 사용 가능한 옵션은 아래와 같습니다. 위치 검색(Search Location): 임포트 시 머티리얼을 매칭하기 위해 찾을 위치를 지정합니다. - 로컬(Local): 로컬 임포트 폴더에서만 일치하는 머티리얼을 검색합니다. - 부모 아래(Under Parent): 부모 폴더에서 일치하는 머티리얼을 반복적으로 검색합니다. - 루트 아래(Under Root): 루트 폴더에서 일치하는 머티리얼을 반복적으로 검색합니다. - 모든 에셋(All Assets): 모든 에셋 폴더에서 일치하는 머티리얼을 검색합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#머티리얼옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-015",
+    "page": "IMP",
+    "section": "머티리얼 옵션 — 머티리얼 임포트 메서드",
+    "dcc": "common",
+    "text": "머티리얼 임포트 메서드(Material Import Method): 다음 옵션에 대한 임포트 메서드를 지정합니다. - 새 머티리얼 생성(Create New Materials): 임포트에서 새로운 머티리얼 에셋이 자동 생성됩니다. - 새 인스턴스드 머티리얼 생성(Create New Instanced Materials): 베이스 머티리얼 이름 선택을 활성화합니다. - 머티리얼 생성 안 함(Do Not Create Material): 임포트에서 새로운 머티리얼 에셋을 생성하지 않습니다",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#머티리얼옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-016",
+    "page": "IMP",
+    "section": "머티리얼 옵션 — 텍스처",
+    "dcc": "common",
+    "text": "텍스처 임포트(Import Textures): 활성화한 경우, FBX 파일에서 레퍼런스된 텍스처가 언리얼로 임포트됩니다. 머티리얼 임포트(Import Materials) 가 true인 경우 텍스처는 이 세팅과 무관하게 항상 임포트됩니다. 노멀 맵 반전(Invert Normal Maps): 활성화되고 텍스처가 임포트되면 노멀 맵 값이 반전됩니다. 머티리얼을 FBX 순으로 재정렬(Reorder Material to Fbx Order): 활성화한 경우, 머티리얼 목록이 FBX 파일과 동일한 순서로 재정렬됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#머티리얼옵션",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-017",
+    "page": "IMP",
+    "section": "명명 규칙 — 스켈레탈 메시",
+    "dcc": "common",
+    "text": "아래 표는 전체 이름 오버라이드(Override FullName) 가 활성화된 경우 다양한 콘텐츠 타입이 어떻게 명명되는지 보여줍니다. %1: 임포트되는 에셋의 이름, 즉 임포트 경로의 마지막 부분입니다. %2: FBX 파일의 메시 노드 이름입니다. 스켈레탈 메시의 경우 다수의 FBX 메시로 구성되어 있다면 첫 FBX 메시 이름이 FBX 노드 이름의 일부로 사용됩니다. 스켈레탈 메시: 전체 이름 오버라이드 가 다음 상태인 경우: 활성화됨 파일에 메시가 1개인 경우 - %1 로 명명 파일에 메시가 여러 개인 경우 - %1_%2 로 명명 비활성화됨 - %1_%2 로 명명",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#명명규칙",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "IMP-018",
+    "page": "IMP",
+    "section": "명명 규칙 — 애니메이션 시퀀스·모프 타깃",
+    "dcc": "common",
+    "text": "아래 표는 전체 이름 오버라이드(Override FullName) 가 활성화된 경우 다양한 콘텐츠 타입이 어떻게 명명되는지 보여줍니다. %1: 임포트되는 에셋의 이름, 즉 임포트 경로의 마지막 부분입니다. %2: FBX 파일의 메시 노드 이름입니다. 스켈레탈 메시의 경우 다수의 FBX 메시로 구성되어 있다면 첫 FBX 메시 이름이 FBX 노드 이름의 일부로 사용됩니다. 애니메이션 시퀀스: 스켈레탈 메시가 있는 애니메이션을 임포트하는 경우: 애니메이션 이름이 입력된 경우(이 경우 %1): 파일에 시퀀스가 1개인 경우 - %1 로 명명 파일에 시퀀스가 여러 개인 경우 - %1_%2 로 명명 이름이 입력되지 않은 경우 - %1_%2 로 명명 애니메이션만 임포트하는 경우: 파일에 시퀀스가 1개인 경우 - %1 로 명명 파일에 시퀀스가 여러 개인 경우 - %1_%2 로 명명 모프 타깃: FBX 파일에서 모프 타깃 노드의 이름을 사용합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.4#명명규칙",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "MOR-001",
+    "page": "MOR",
+    "section": "모프 타깃이란",
+    "dcc": "common",
+    "text": "모프 타깃(Morph Target) 은 일정한 방식으로 디폼된 특정 메시에 대한 버텍스 위치 스냅샷입니다. 예를 들어 캐릭터 모델을 선택하고 얼굴을 고쳐서 표정을 만들 수 있고, 그런 다음 편집된 버전을 모프 타깃으로 저장할 수 있습니다. 언리얼 엔진에서는 모프 타깃을 블렌딩하여 캐릭터의 얼굴이 해당 표정을 짓게 만들 수 있습니다. 모프 타깃은 FBX를 통해 언리얼 엔진으로 임포트될 수 있으며, 애니메이션 시퀀스 내에서 캡슐화됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "MOR-002",
+    "page": "MOR",
+    "section": "FBX 모프 타깃 애니메이션",
+    "dcc": "common",
+    "text": "FBX 모프 타깃 파이프라인을 사용하면 다수의 모프 타깃으로 단일 애니메이션을 구동할 수 있기 때문에 복잡한 모프 타깃 애니메이션을 언리얼 엔진으로 매우 손쉽게 임포트할 수 있습니다. 예를 들어 애니메이션 패키지에서 모프 타깃을 사용하여 대사를 말하는 캐릭터를 애니메이팅할 수 있습니다. 이 애니메이션은 필요한 만큼 모프 타깃을 사용하여 얼굴의 전체 모션을 캡처할 수 있습니다. 하지만 임포트될 때 결과는 단일 애니메이션 시퀀스에만 나타납니다. 각 모프 타깃에 대한 애니메이션 데이터에는 커브를 통해 계속 액세스할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "MOR-003",
+    "page": "MOR",
+    "section": "FBX 모프 타깃 파이프라인 개요",
+    "dcc": "common",
+    "text": "FBX 임포트 파이프라인의 모프 타깃 지원은 게임에서 사용할 스켈레탈 메시의 모프 타깃을 3D 애플리케이션에서 언리얼 엔진으로 손쉽게 가져올 수 있도록 해줍니다. 이 파이프라인을 사용하면 원하는 만큼의 스켈레탈 메시에 대한 원하는 만큼의 모프 타깃을 단일 파일로 임포트할 수 있습니다. 언리얼 엔진 FBX 임포트 파이프라인은 FBX 2020.2 를 사용합니다. 익스포트하는 동안 다른 버전을 사용하는 경우 호환되지 않을 수도 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "MOR-004",
+    "page": "MOR",
+    "section": "모프 타깃 명명하기",
+    "dcc": "maya",
+    "text": "FBX 포맷을 사용하여 모프 타깃을 언리얼 엔진으로 임포트할 때 개별 모프 타깃은 3D 애플리케이션의 블렌드셰이프 또는 모프 이름을 따라 명명됩니다. Maya에서는 블렌드셰이프의 이름을 블렌드셰이프 노드의 이름에 더한 것이 이름이 됩니다. 예를 들어 [BlendShapeNode]_[BlendShape] 와 같습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.4#명명하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "MOR-005",
+    "page": "MOR",
+    "section": "모프 타깃 구성하기 (Maya 블렌드셰이프)",
+    "dcc": "maya",
+    "text": "Maya에서 모프 타깃을 FBX로 익스포트되도록 구성하려면 블렌드셰이프를 사용해야 합니다. 다음은 모프 타깃 익스포트를 구성하는 데 필요한 단계를 간략하게 설명한 것입니다. 자세한 내용은 애플리케이션의 도움말 파일을 참고하세요. 베이스 메시로 시작합니다. 타깃 포즈를 생성하기 위해 수정할 메시를 복제합니다. 여기서는 머리입니다. 타깃 포즈를 생성합니다. 이 예시에서 타깃 포즈는 윙크하는 캐릭터입니다. 타깃 메시를 선택하고 순서대로 베이스 메시를 선택합니다. 애니메이션(Animation) 메뉴 세트의 디포머 생성(Create Deformers) 메뉴에서 블렌드 셰이프(Blend Shape) 를 선택합니다. 원하는 경우 타깃 메시는 이 단계 이후 삭제해도 됩니다. 이제 블렌드셰이프 노드가 베이스 메시의 프로퍼티에 표시됩니다. 이는 언리얼 엔진에서 사용될 이름입니다. 여기서 블렌드셰이프 노드와 블렌드셰이프의 이름을 변경할 수 있습니다. 블렌드셰이프 가중치를 1까지 조정하면 베이스 메시가 타깃 포즈를 향해 보간됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.4#모프타깃구성하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "MOR-006",
+    "page": "MOR",
+    "section": "모프 타깃 익스포트하기 (Maya)",
+    "dcc": "maya",
+    "text": "Maya에서는 뷰포트에서 익스포트할 베이스 메시 및 조인트를 선택합니다. 파일 메뉴에서 선택 익스포트 를 선택합니다. 선택과 무관하게 씬에 있는 모든 것을 익스포트하려면 모두 익스포트 를 선택합니다. FBX 파일이 모프 타깃을 익스포트할 위치와 이름을 선택하고 FBX 익스포트 대화창에서 적절한 옵션을 설정합니다. 모프 타깃 익스포트를 위해 애니메이션 체크박스와 모든 디폼된 모델(Deformed Models) 옵션을 활성화해야 합니다. 버튼을 클릭하여 모프 타깃이 포함된 FBX 파일을 생성합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.4#모프타깃익스포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "MOR-007",
+    "page": "MOR",
+    "section": "모프 타깃 임포트하기",
+    "dcc": "common",
+    "text": "FBX 모프 타깃 임포트 파이프라인을 사용하면 스켈레탈 메시 와 모프 타깃을 한꺼번에 임포트할 수 있습니다. 모프 타깃을 임포트하여 모프 타깃이 이미 적용된 기존 스켈레톤에 추가하는 경우 기존 모프 타깃이 오버라이드됩니다. 콘텐츠 브라우저 에서 임포트(Import) 버튼을 클릭합니다. 파일 브라우저가 열리면 임포트할 FBX 파일을 찾아서 선택합니다. 참고: 드롭다운에서 을 선택하여 원하지 않는 파일을 필터로 걸러내는 것이 좋습니다. 임포트 대화창에서 적절한 세팅을 선택합니다. 모프 타깃 임포트 가 활성화되어 있는지 확인합니다. 참고: 임포트되는 메시의 이름은 디폴트 명명 규칙 을 따릅니다. 모든 세팅에 대한 자세한 내용은 FBX 임포트 대화창 섹션을 참고하세요. 확인(OK) 버튼을 클릭하여 메시와 LOD를 임포트합니다. 프로세스가 성공하면 결과 메시, 모프 타깃(MorphTargetSet), 머티리얼, 텍스처가 콘텐츠 브라우저 에 표시됩니다. 모프 타깃을 저장할 MorphTargetSet이 기본적으로 스켈레톤의 루트 본을 따라 명명되어 생성된 것을 볼 수 있습니다. 페르소나에서 임포트된 메시를 보고 모프 타깃 프리뷰어(Morph Target Previewer) 탭에서 임포트된 모프 타깃의 세기를 조정해 보면서 제대로 작동하는지 확인할 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.4#모프타깃임포트하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-001",
+    "page": "LOD",
+    "section": "스켈레탈 메시 LOD 개요",
+    "dcc": "common",
+    "text": "언리얼 엔진 에서는 스켈레탈 메시 레벨 오브 디테일(Level of Detail, LOD) 모델 베리언트를 생성함으로써 게임플레이를 최적화할 수 있습니다. 다음 문서에서는 LOD 생성 툴과 스켈레탈 메시 감소 툴(Skeletal Mesh Reduction Tool) 기능을 사용하여 LOD 생성을 미세조정하여 디테일을 유지하고 보다 정밀하게 스켈레탈 메시 를 최적화하는 방법을 살펴봅니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-002",
+    "page": "LOD",
+    "section": "LOD 생성 전제 조건",
+    "dcc": "common",
+    "text": "프로젝트에 스켈레탈 메시가 있어야 합니다. 프로젝트에서 스켈레탈 메시 감소 플러그인이 활성화되어 있어야 합니다. 우선 메뉴 바 에서 편집(Edit) > 프로젝트 세팅(Project Settings) 을 클릭하여 프로젝트 세팅 창을 엽니다. '프로젝트 세팅' 창에서 스켈레탈 메시 단순화(Skeletal Mesh Reduction Simplification) 카테고리로 이동하여 스켈레탈 메시 감소 플러그인 프로퍼티가 SkeletalMeshReduction 으로 설정되어 있는지 확인합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#전제조건",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-003",
+    "page": "LOD",
+    "section": "LOD 생성하기 — DCC에서 만든 LOD와의 관계",
+    "dcc": "common",
+    "text": "스켈레탈 메시와 함께 LOD 생성 툴을 사용하여 프로젝트에서 사용할 모델의 LOD 베리언트를 생성할 수 있습니다. 경우에 따라 스켈레탈 메시 LOD는 외부 디지털 콘텐츠 제작(Digital Content Creation, DCC) 소프트웨어에서 생성되기도 합니다. '스켈레탈 메시 감소 툴'은 외부에서 생성된 LOD가 있어도 사용 가능하지만, LOD가 외부 소스에서 임포트되더라도 재생성된 LOD가 기존 LOD를 덮어씁니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#lod생성하기",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-004",
+    "page": "LOD",
+    "section": "LOD 생성 — LOD 수와 변경사항 적용",
+    "dcc": "common",
+    "text": "먼저 LOD를 생성할 스켈레탈 메시를 엽니다. 스켈레탈 메시 에디터(Skeletal Mesh Editor)의 에셋 디테일(Asset Details) 패널에서 LOD 세팅(LOD Settings) 섹션으로 이동합니다. LOD 수(Number of LODs) 프로퍼티에서 생성할 LOD의 수를 정의할 수 있습니다. 4개의 LOD를 생성하면 캐릭터에 대해 총 4개의 LOD가 생깁니다. 언리얼 엔진으로 임포트되는 가장 높은 퀄리티의 메시는 LOD 0입니다. LOD 1부터 LOD가 늘어날수록 스켈레탈 메시 퀄리티는 낮아지며, LOD 3이 가장 낮은 퀄리티의 메시입니다. 변경사항 적용(Apply Changes) 을 클릭하여 스켈레탈 메시에 대해 새 LOD를 생성합니다. LODSettings 파일을 저장할 위치를 선택하는 창이 표시됩니다. 스켈레탈 메시 및 관련 파일과 동일한 위치에 저장하면 됩니다. 생성된 LOD는 뷰포트의 LOD 메뉴 옵션에 표시됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#lod생성",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-005",
+    "page": "LOD",
+    "section": "LOD 생성 — 재생성과 [생성됨] 표시",
+    "dcc": "common",
+    "text": "스켈레탈 메시의 복잡도와 하드웨어 사양에 따라 LOD 생성 프로세스가 완료되기까지 시간이 조금 걸릴 수 있습니다. 언제든지 개별 LOD 감소 세팅(Reduction Settings) 에서 LOD 재생성(Regenerate LOD) 을 선택하여 개별 LOD를 수정하거나 베이스 LOD(LOD 0)의 LOD 세팅 에서 변경사항 적용 을 선택하여 전체 세트를 수정 및 재생성할 수 있습니다. 언리얼 엔진을 사용하여 생성된 LOD의 경우, '에셋 디테일' 패널의 프로퍼티 섹션 옆에 [생성됨(generated)] 메시지가 표시됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#lod생성",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-006",
+    "page": "LOD",
+    "section": "우선순위를 가질 본(Bones to Prioritize)",
+    "dcc": "common",
+    "text": "언리얼 엔진에서 LOD를 생성할 때 메시가 감소되면서 메시의 핵심 또는 중요 디테일이 제거되는 경우가 있습니다. 스켈레탈 메시 감소 툴 을 사용하면 LOD 생성 방식과 감소 이펙트를 보다 정밀하게 정의할 수 있습니다. 에셋 디테일 패널의 개별 LOD 프로퍼티 세트에서 우선순위를 가질 본(Bones to Prioritize) 프로퍼티를 사용하여 관련된 스킨을 입힌 지오메트리의 퀄리티를 보존할 수 있습니다. 먼저 에셋 디테일 패널에서 LOD 선택 툴(LOD Picker) 섹션을 찾아 커스텀(Custom) 프로퍼티를 활성화합니다. 이렇게 하면 각 LOD의 프로퍼티 세트가 에셋 디테일 패널에 표시됩니다. 다음으로 개별 LOD 프로퍼티에서 LOD 정보(LOD Info) > 우선순위를 가질 본 으로 이동한 다음 (+) 를 클릭하여 배열에 새 엘리먼트를 추가합니다. 스켈레탈 메시에서 구조를 보존하려면 구조 내의 드롭다운 메뉴에서 각 본을 선택합니다. 각 배열 요소에서 개별 본을 정의합니다. 보존할 모든 구조의 본을 정의한 후에는 LOD 정보 에서 우선순위 가중치(Weight of Prioritization) 프로퍼티에 높은 값, 예를 들어 5,000을 설정하고 LOD 재생성 을 선택합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#우선순위를가질본(bonestoprioritize)",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-007",
+    "page": "LOD",
+    "section": "메시 에지 잠금",
+    "dcc": "common",
+    "text": "LOD 생성 프로세스 제어하기 위한 또 다른 방법은 메시 에지 잠금(Lock Mesh Edge) 기능을 사용하여 시각적인 오류를 줄이는 것입니다. '메시 에지 잠금'은 메시 버텍스 를 제자리에 고정하여 트라이앵글 을 대가로 메시 에지 에서 단순화된 메시 구조를 유지하려고 시도합니다. 이 프로퍼티는 버텍스가 메시에서 연결 해제되면서 메시 에지를 따라 시각적인 오류를 일으킬 때 유용할 수 있습니다. '메시 에지 잠금' 프로퍼티를 활성화하려면 에셋 디테일 패널에서 LOD 프로퍼티를 펼칩니다. 감소 세팅 에서 메시 에지 잠금 을 활성화하고 LOD 재생성 을 선택합니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#메시에지잠금",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-008",
+    "page": "LOD",
+    "section": "종료 기준",
+    "dcc": "common",
+    "text": "종료 기준(Termination Criterion) 프로퍼티를 사용하면 LOD 생성 프로세스 도중 각 개별 LOD 레벨에서 유지되는 메시 지오메트리의 양과 계산 방법을 제어할 수 있습니다. 프로젝트의 스켈레탈 메시에 대해 LOD 메시를 생성 또는 재생성하는 경우, LOD 세트 또는 개별 LOD 레벨 최적화 시 충족해야 하는 트라이앵글 이나 버텍스 의 수 또는 퍼센티지 한계치를 지정할 수 있습니다. 일반적으로 스켈레탈 메시의 메모리 비용은 메시 지오메트리의 버텍스 수와 관련이 있으며, 특정 렌더링 비용은 트라이앵글 수와 더 긴밀하게 연관되어 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#종료기준",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-009",
+    "page": "LOD",
+    "section": "볼류메트릭 보정",
+    "dcc": "common",
+    "text": "볼류메트릭 보정(Volumetric Correction) 은 최적화된 스켈레탈 메시가 소스와 비교하여 차지하는 공간을 제어합니다. 비활성화한 경우, 즉 값을 0 으로 설정한 경우에는 단순화 프로세스가 둥근 표면을 평탄화하고 수축시킵니다. 볼류메트릭 보정 프로퍼티를 조정하여 스켈레탈 메시 LOD의 볼륨을 약간 높이거나(1보다 큰 값) 줄이는(1보다 작은 값) 것이 가능합니다. 일반적으로 디폴트 세팅(1.0)을 사용하면 최적의 결과를 얻을 수 있습니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#볼류메트릭보정",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-010",
+    "page": "LOD",
+    "section": "본 감소",
+    "dcc": "common",
+    "text": "스켈레탈 메시 LOD로 작업할 때 스켈레탈 메시의 스켈레톤 에셋에서 메시를 감소시키면서 본 개수도 줄여야 하는 경우가 있을 수 있습니다. LOD 생성 워크플로와 달리 이 프로세스에서는 제거할 본을 수동으로 정의해야 합니다. 원하는 LOD의 LOD 정보 프로퍼티에서 제거할 본(Bones to Remove) 프로퍼티로 이동합니다. (+) 버튼을 사용하여 배열 엘리먼트를 추가하고 드롭다운 메뉴에서 제거할 본을 선택합니다. 새 배열 엘리먼트를 추가하고 선택된 LOD 레벨에서 제거할 개별 본마다 본을 정의합니다. 제거할 각 본을 정의하고 LOD 재생성 을 선택합니다. 스켈레탈 메시의 LOD가 본을 스켈레톤에서 제거한 뒤에도 본은 LOD의 스켈레톤 트리에 표시됩니다. 하지만 일반적인 본 아이콘이 아니라 점 모양의 아이콘으로 나타납니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#본감소",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-011",
+    "page": "LOD",
+    "section": "LOD 정보 — LOD 이력 현상·우선순위 가중치",
+    "dcc": "common",
+    "text": "LOD 이력 현상(LOD Hysteresis): 이 값은 LOD 한계치 초과 시 발생하는 깜빡임 현상을 방지하는 데 사용됩니다. 복합 LOD에서 단순 LOD로 전환할 때만 고려됩니다. 값이 높을 수록 인식된 모델의 이력 현상 또는 랙을 높여 크게 차이 나는 LOD 간에 매끄럽게 트랜지션되도록 지원합니다. 우선순위 가중치: 여기에 나열된 값은 '우선순위를 가질 본' 및 '우선순위를 가질 섹션' 프로퍼티를 어느 정도로 고려할지 결정합니다. 이 가중치는 추가 버텍스 단순화 페널티로, 0은 아무 의미도 갖지 않습니다. 값이 크면 나열된 본 또는 섹션의 우선순위 가중치가 높아지고 값이 작으면 우선순위 가중치가 낮아집니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#lod정보",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-012",
+    "page": "LOD",
+    "section": "스켈레탈 메시 감소 툴 — 종료 기준 옵션",
+    "dcc": "common",
+    "text": "종료 기준: '스켈레탈 메시 감소 툴'의 '종료 기준' 옵션을 통해 단순화 툴이 LOD 생성 시 스켈레탈 메시 에셋을 줄이는 방법을 변경할 수 있습니다. 예를 들어 트라이앵글 대신 버텍스 수 또는 퍼센티지를 지정하여 메모리 또는 퍼포먼스 타깃에 더 잘 맞게 제어할 수 있습니다. 감소 기법에 사용 가능한 옵션은 다음과 같습니다. 트라이앵글(Triangles): 감소 툴이 트라이앵글 퍼센트 프로퍼티에 의존하며, LOD 생성을 위해 베이스 메시의 트라이앵글 퍼센티지를 타기팅합니다. 버텍스(Vertices): 감소 툴이 버텍스 퍼센트 프로퍼티에 의존하며, LOD 생성을 위해 베이스 메시의 버텍스 퍼센티지를 타기팅합니다. 단순화된 첫 퍼센트(First Percent Simplified): 이 옵션은 '트라이앵글 퍼센트)'와 '버텍스 퍼센트'를 팩토링하여 단순화된 LOD를 생성하고 먼저 달성되는 인수를 사용하여 LOD를 완료합니다. 최대 트라이앵글(Max Triangles): 이 옵션은 최대 트라이앵글 수 프로퍼티에서 설정된 최대 트라이앵글 수를 사용하여 LOD를 생성합니다. 최대 버텍스(Max Vertices): 이 옵션은 최대 버텍스 수 프로퍼티에서 설정된 최대 버텍스 수를 사용하여 LOD를 생성합니다. 충족된 첫 최대(First Max Satisfied): 이 옵션은 최대 트라이앵글 및 최대 버텍스 를 팩토링하여 단순화된 LOD를 생성하고 먼저 달성되는 인수를 사용하여 LOD를 완료합니다. 선택된 '종료 기준'에 따라 다음 옵션이 관련된 프로퍼티로 동적으로 변경됩니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#스켈레탈메시감소툴-2",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "LOD-013",
+    "page": "LOD",
+    "section": "스켈레탈 메시 LOD 콘솔 명령",
+    "dcc": "common",
+    "text": "다음은 스켈레탈 메시 LOD로 작업하는 동안 사용할 수 있는 유용한 콘솔 명령 레퍼런스입니다. FORCESKELLOD LOD=X: 스켈레탈 메시가 할당된 LOD 레벨에서 렌더링되도록 강제합니다. X는 스켈레탈 메시에 대해 사용 가능한 LOD 수입니다. a.VizualizeLODs: 런타임 도중 LOD를 그립니다.",
+    "url": "https://dev.epicgames.com/documentation/ko-kr/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.4#콘솔명령",
+    "checkedAt": "2026-12-03"
+  }
+]

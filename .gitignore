@@ -1,0 +1,11 @@
+.venv/
+node_modules/
+__pycache__/
+web/question-vector.json
+eval/results/smoke*
+.env
+*.local.json
+
+# 수업 원본 노트북(저장소에 올리지 않음), 로컬 도구 설정
+colab/use_lm*.ipynb
+.claude/

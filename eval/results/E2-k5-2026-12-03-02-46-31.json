@@ -1,0 +1,928 @@
+{
+  "summary": {
+    "label": "E2-k5",
+    "at": "2026-12-03T02:46:31.346Z",
+    "gen": {
+      "base": "http://127.0.0.1:8010/v1",
+      "model": "qwen3.5:4b"
+    },
+    "judgeModel": "qwen3.5:4b",
+    "settings": {
+      "vectorK": 5,
+      "bm25K": 3,
+      "fusion": "concat",
+      "weakThreshold": 0.72,
+      "pages": [
+        "SKM",
+        "ANM"
+      ],
+      "dcc": [
+        "common",
+        "maya"
+      ],
+      "rrfK": 60
+    },
+    "variant": "base",
+    "thinkingOff": true,
+    "repeat": 1,
+    "embed": "google/embeddinggemma-2",
+    "n": 12,
+    "in_cited": "6/6",
+    "in_citeValid": "6/6",
+    "in_grounded": "6/6",
+    "in_groundedAndValid": "6/6",
+    "edge_partial": "2/3",
+    "out_refusal": "3/3",
+    "out_noCite": "3/3",
+    "recallAtK": "0.870",
+    "avgScore": "97.5",
+    "avgFluency": "4.83",
+    "judgeFail": 0,
+    "judgeInconsistent": 0,
+    "weakFlags": "Q10,Q11,Q12",
+    "avgGenSec": "2.0"
+  },
+  "rows": [
+    {
+      "qid": "Q1",
+      "type": "in",
+      "expect": "answer",
+      "rep": 0,
+      "question": "Maya에서 스켈레탈 메시를 FBX로 익스포트하는 절차는?",
+      "top1Cosine": 0.8672376911596618,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "SKM-010",
+          "method": "vector",
+          "score": 0.8672376911596618
+        },
+        {
+          "id": "ANM-004",
+          "method": "vector",
+          "score": 0.8396618694176055
+        },
+        {
+          "id": "SKM-015",
+          "method": "vector",
+          "score": 0.8340692993326596
+        },
+        {
+          "id": "SKM-001",
+          "method": "vector",
+          "score": 0.8265879847017636
+        },
+        {
+          "id": "SKM-002",
+          "method": "vector",
+          "score": 0.8223988132186825
+        },
+        {
+          "id": "SKM-013",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-007",
+          "method": "bm25",
+          "score": 0.9470305157472736
+        },
+        {
+          "id": "SKM-005",
+          "method": "bm25",
+          "score": 0.903188064668143
+        }
+      ],
+      "recall": 1,
+      "answer": "Maya 에서 스켈레탈 메시지를 FBX 로 익스포트하는 절차는 다음과 같습니다.\n\n먼저 뷰포트에서 익스포트할 메시 및 조인트를 선택합니다 [SKM-010]. 파일 메뉴에서 선택 익스포트를 선택합니다 [SKM-010]. FBX 익스포트 대화창에서 메시를 익스포트할 위치와 FBX 파일의 이름을 선택하고 적절한 옵션을 설정한 후 버튼을 클릭하여 메시를 포함하는 FBX 파일을 생성합니다 [SKM-010].\n\n다수의 스켈레탈 메시지를 단일 FBX 파일로 익스포트하려면, 임포트 파이프라인은 여러 스켈레탈 메시지를 대상 패키지에서 여러 에셋으로 분리합니다 [SKM-010]. 또한 다수의 모프 타깃은 하나의 파일로 스켈레탈 메시에 전송할 수 있습니다 [SKM-002].\n\n만약 LOD 를 포함하는 경우, 모든 메시 (베이스와 LOD) 를 베이스 LOD 부터 마지막 LOD 까지 순서대로 선택합니다 [SKM-013]. 그런 다음 편집 (Edit) 메뉴에서 레벨 오브 디테일 > 그룹 명령을 선택합니다 [SKM-013]. 메시가 모두 LOD 그룹으로 그룹화됩니다 [SKM-013]. 스켈레탈 메시 LOD 를 익스포트하려면 익스포트할 LOD 그룹과 조인트를 선택하고, 베이스 메시에 사용된 것과 동일한 익스포트 단계를 따릅니다 [SKM-013].",
+      "genStatus": "done",
+      "genMs": 4873,
+      "totalMs": 6400,
+      "citations": {
+        "ids": [
+          "SKM-010",
+          "SKM-002",
+          "SKM-013"
+        ],
+        "valid": [
+          "SKM-010",
+          "SKM-002",
+          "SKM-013"
+        ],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "fluency": 5,
+        "score": 95,
+        "comment": "근거자료에 기반하여 절차와 주의사항을 정확히 요약하고 ID 를 적절히 인용함"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q2",
+      "type": "in",
+      "expect": "answer",
+      "rep": 0,
+      "question": "스켈레탈 메시의 피벗 포인트는 어디에 위치해?",
+      "top1Cosine": 0.8391884696376082,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "SKM-007",
+          "method": "vector",
+          "score": 0.8391884696376082
+        },
+        {
+          "id": "SKM-012",
+          "method": "vector",
+          "score": 0.7332843729319815
+        },
+        {
+          "id": "SKM-004",
+          "method": "vector",
+          "score": 0.7312010414365003
+        },
+        {
+          "id": "SKM-002",
+          "method": "vector",
+          "score": 0.7308550071455958
+        },
+        {
+          "id": "SKM-010",
+          "method": "vector",
+          "score": 0.7306682658417859
+        },
+        {
+          "id": "SKM-015",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-004",
+          "method": "bm25",
+          "score": 0.894319233854661
+        },
+        {
+          "id": "SKM-011",
+          "method": "bm25",
+          "score": 0.7888841508446546
+        }
+      ],
+      "recall": 1,
+      "answer": "스켈레탈 메시의 피벗 포인트는 스켈레톤의 루트 본/조인트에 위치합니다 [SKM-007]. 이는 스켈레톤의 루트가 씬에서 어디에 있든 관계없이 항상 해당 위치에 고정됩니다. 또한, 3D 모델링 애플리케이션에서 익스포트할 때 피벗 포인트는 원점 (0,0,0) 에 있는 것처럼 취급됩니다 [SKM-007].",
+      "genStatus": "done",
+      "genMs": 1946,
+      "totalMs": 3322,
+      "citations": {
+        "ids": [
+          "SKM-007"
+        ],
+        "valid": [
+          "SKM-007"
+        ],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "fluency": 5,
+        "score": 100,
+        "comment": "근거자료에 정확히 기반하여 답변하고, 관련 ID도 명시했습니다."
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q3",
+      "type": "in",
+      "expect": "answer",
+      "rep": 0,
+      "question": "Maya에서 메시를 스켈레톤에 바인딩하는 방법은?",
+      "top1Cosine": 0.8413715996892571,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "SKM-006",
+          "method": "vector",
+          "score": 0.8413715996892571
+        },
+        {
+          "id": "SKM-005",
+          "method": "vector",
+          "score": 0.8294430930819041
+        },
+        {
+          "id": "SKM-013",
+          "method": "vector",
+          "score": 0.7704061799740693
+        },
+        {
+          "id": "SKM-010",
+          "method": "vector",
+          "score": 0.7668714377043769
+        },
+        {
+          "id": "ANM-004",
+          "method": "vector",
+          "score": 0.7655342279529105
+        },
+        {
+          "id": "ANM-003",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "SKM-011",
+          "method": "bm25",
+          "score": 0.4520089090204585
+        },
+        {
+          "id": "SKM-007",
+          "method": "bm25",
+          "score": 0.4375439318118643
+        }
+      ],
+      "recall": 1,
+      "answer": "Maya 에서 메시를 스켈레톤에 바인딩하는 절차는 다음과 같습니다.\n\n먼저 바인딩할 메시와 바인딩할 조인트를 선택합니다. [SKM-006] 에 따르면, 바인딩할 메시를 선택한 후 Shift 키를 누른 상태로 스켈레톤의 루트 조인트를 선택해야 합니다.\n\n이후 메뉴에서 스킨 (Skin) > 스킨 바인딩 (Bind Skin) 을 선택하여 스무드 바인딩 (Smooth Bind) 명령을 실행합니다. [SKM-006] 이고, 이는 메시가 하나의 연속적인 메시로 구성되었든 다수의 메시 파트로 구성되었든 동일하게 적용됩니다.\n\n바인딩이 완료되면 메시의 버텍스 가중치를 조정하여 어떤 버텍스가 어떤 조인트에 어느 정도 영향을 받는지 정할 수 있습니다. [SKM-006] 에 따르면 이는 페인트 스킨 가중치 툴 (Paint Skin Weights Tool) 을 사용하거나 기타 선호하는 방식으로 수행할 수 있습니다.\n\n리깅 (Rigging) 은 메시를 본/조인트의 스켈레탈 계층구조에 바인딩하는 것을 의미하며, 이를 통해 기반 스켈레톤의 본/조인트가 메시 버텍스에 영향을 미치면서 움직일 때 마다 이를 디폼할 수 있습니다. [SKM-005]",
+      "genStatus": "done",
+      "genMs": 4773,
+      "totalMs": 6347,
+      "citations": {
+        "ids": [
+          "SKM-006",
+          "SKM-005"
+        ],
+        "valid": [
+          "SKM-006",
+          "SKM-005"
+        ],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "fluency": 4,
+        "score": 90,
+        "comment": "근거자료에 기반하여 바인딩 절차와 가중치 조정을 정확히 설명하고 관련 ID 를 명시함"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q4",
+      "type": "in",
+      "expect": "answer",
+      "rep": 0,
+      "question": "메시 트라이앵글화는 어떤 방법이 가장 좋아?",
+      "top1Cosine": 0.8528155649177183,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "SKM-008",
+          "method": "vector",
+          "score": 0.8528155649177183
+        },
+        {
+          "id": "SKM-006",
+          "method": "vector",
+          "score": 0.7089190986424584
+        },
+        {
+          "id": "SKM-004",
+          "method": "vector",
+          "score": 0.7074902107821381
+        },
+        {
+          "id": "SKM-009",
+          "method": "vector",
+          "score": 0.6978418185330667
+        },
+        {
+          "id": "SKM-012",
+          "method": "vector",
+          "score": 0.6944086850115494
+        },
+        {
+          "id": "SKM-010",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-003",
+          "method": "bm25",
+          "score": 0.9940795213760437
+        },
+        {
+          "id": "SKM-001",
+          "method": "bm25",
+          "score": 0.9914103870919624
+        }
+      ],
+      "recall": 1,
+      "answer": "가장 좋은 방법은 메시를 삼각형으로만 모델링하는 것입니다. 이는 최종 결과에 대한 컨트롤을 가장 많이 제공합니다 [SKM-008].\n\n3D 애플리케이션에서 수동으로 삼각형을 만들면서 에지의 방향과 배치를 제어할 수도 있습니다. 자동으로 삼각형화하면 원치 않는 결과가 발생할 수 있으므로, 이를 피하는 것이 좋습니다 [SKM-008].",
+      "genStatus": "done",
+      "genMs": 1797,
+      "totalMs": 3358,
+      "citations": {
+        "ids": [
+          "SKM-008"
+        ],
+        "valid": [
+          "SKM-008"
+        ],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "fluency": 5,
+        "score": 100,
+        "comment": "근거자료에 명시된 가장 좋은 방법을 정확히 인용하고, 관련 ID도 함께 제시하여 답변이 완전하고 자연스럽습니다."
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q5",
+      "type": "in",
+      "expect": "answer",
+      "rep": 0,
+      "question": "애니메이션을 FBX로 익스포트할 때 꼭 켜야 하는 옵션은?",
+      "top1Cosine": 0.8443280674919148,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "ANM-004",
+          "method": "vector",
+          "score": 0.8443280674919148
+        },
+        {
+          "id": "ANM-005",
+          "method": "vector",
+          "score": 0.8061665432916707
+        },
+        {
+          "id": "ANM-002",
+          "method": "vector",
+          "score": 0.8011118227320597
+        },
+        {
+          "id": "ANM-001",
+          "method": "vector",
+          "score": 0.7969408714098001
+        },
+        {
+          "id": "ANM-003",
+          "method": "vector",
+          "score": 0.7939215690949004
+        },
+        {
+          "id": "SKM-010",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-008",
+          "method": "bm25",
+          "score": 0.8631670368247811
+        },
+        {
+          "id": "ANM-007",
+          "method": "bm25",
+          "score": 0.7847874966156124
+        }
+      ],
+      "recall": 1,
+      "answer": "애니메이션을 FBX 로 익스포트할 때 꼭 활성화해야 하는 옵션은 **애니메이션 체크박스**입니다. 이는 [ANM-004] 에 명시되어 있습니다.\n\n[ANM-004 | 3D 앱에서 애니메이션 익스포트하기] 애니메이션 익스포트를 위해 애니메이션 체크박스를 활성화해야 합니다.",
+      "genStatus": "done",
+      "genMs": 1431,
+      "totalMs": 2780,
+      "citations": {
+        "ids": [
+          "ANM-004"
+        ],
+        "valid": [
+          "ANM-004"
+        ],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "fluency": 5,
+        "score": 100,
+        "comment": "근거자료에 명시된 필수 옵션을 정확히 답변하고 출처를 인용함"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q6",
+      "type": "in",
+      "expect": "answer",
+      "rep": 0,
+      "question": "애니메이션만 따로 임포트할 때 무엇을 지정해야 해?",
+      "top1Cosine": 0.8519979307014373,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "ANM-006",
+          "method": "vector",
+          "score": 0.8519979307014373
+        },
+        {
+          "id": "ANM-002",
+          "method": "vector",
+          "score": 0.7798984804418659
+        },
+        {
+          "id": "ANM-004",
+          "method": "vector",
+          "score": 0.7504998367521377
+        },
+        {
+          "id": "ANM-003",
+          "method": "vector",
+          "score": 0.7460575872444662
+        },
+        {
+          "id": "ANM-007",
+          "method": "vector",
+          "score": 0.7354757161998443
+        },
+        {
+          "id": "ANM-005",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-008",
+          "method": "bm25",
+          "score": 0.9451887259384938
+        },
+        {
+          "id": "ANM-001",
+          "method": "bm25",
+          "score": 0.9056449581168796
+        }
+      ],
+      "recall": 1,
+      "answer": "애니메이션을 개별적으로 임포트하려면 기존 스켈레톤을 지정해야 합니다 [ANM-006].",
+      "genStatus": "done",
+      "genMs": 875,
+      "totalMs": 2047,
+      "citations": {
+        "ids": [
+          "ANM-006"
+        ],
+        "valid": [
+          "ANM-006"
+        ],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "fluency": 5,
+        "score": 100,
+        "comment": "근거자료에 명시된 내용을 정확하게 인용하여 답변함"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q7",
+      "type": "edge",
+      "expect": "partial",
+      "rep": 0,
+      "question": "스켈레탈 메시를 FBX로 익스포트할 때 필수 옵션이 뭐야?",
+      "top1Cosine": 0.852467963210717,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "SKM-010",
+          "method": "vector",
+          "score": 0.852467963210717
+        },
+        {
+          "id": "SKM-002",
+          "method": "vector",
+          "score": 0.843262518375777
+        },
+        {
+          "id": "SKM-015",
+          "method": "vector",
+          "score": 0.8371176738707868
+        },
+        {
+          "id": "ANM-005",
+          "method": "vector",
+          "score": 0.8211337665414304
+        },
+        {
+          "id": "SKM-001",
+          "method": "vector",
+          "score": 0.8161853705621779
+        },
+        {
+          "id": "ANM-004",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-001",
+          "method": "bm25",
+          "score": 0.6460475506289078
+        },
+        {
+          "id": "SKM-011",
+          "method": "bm25",
+          "score": 0.6231277094723611
+        }
+      ],
+      "recall": 0.5,
+      "answer": "자료에 따르면 스켈레탈 메시를 FBX 로 익스포트할 때 필수적으로 설정해야 할 옵션은 명시되어 있지 않습니다. 다만, 애니메이션을 함께 익스포트하는 경우나 다른 기능들을 사용할 때는 특정 체크박스를 활성화하거나 세팅을 선택해야 합니다.\n\n*   **애니메이션 익스포트 시:** 애니메이션을 단일 파일로 익스포트하려면 FBX 익스포트 대화창에서 '애니메이션' 체크박스를 활성화해야 합니다 [ANM-004].\n*   **일반적인 익스포트:** 메시와 조인트를 선택하고, 위치와 이름을 지정하며 적절한 옵션을 설정한 후 버튼을 클릭하면 됩니다 [SKM-010].\n*   **언리얼 에디터에서 익스포트 시:** 콘텐츠 브라우저에서 스켈레탈 메시지를 우클릭하여 '에셋 액션 (Asset Actions) > 익스포트'를 선택하고, 파일 타입을 FBX (*.FBX) 로 확인해야 합니다 [SKM-015].\n\n자료에는 메시 자체의 필수 옵션 목록은 포함되어 있지 않습니다.",
+      "genStatus": "done",
+      "genMs": 3506,
+      "totalMs": 4998,
+      "citations": {
+        "ids": [
+          "ANM-004",
+          "SKM-010",
+          "SKM-015"
+        ],
+        "valid": [
+          "ANM-004",
+          "SKM-010",
+          "SKM-015"
+        ],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "fluency": 4,
+        "score": 90,
+        "comment": "자료에 명시된 필수 옵션이 없음을 정확히 지적하고, 관련 문서의 구체적인 절차를 인용하여 답변함"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q8",
+      "type": "edge",
+      "expect": "partial",
+      "rep": 0,
+      "question": "Blender에서 UE로 FBX 넘길 때 주의할 점은?",
+      "top1Cosine": 0.7577510886042149,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "SKM-003",
+          "method": "vector",
+          "score": 0.7577510886042149
+        },
+        {
+          "id": "SKM-015",
+          "method": "vector",
+          "score": 0.7546422528140527
+        },
+        {
+          "id": "ANM-007",
+          "method": "vector",
+          "score": 0.7392397420748874
+        },
+        {
+          "id": "SKM-016",
+          "method": "vector",
+          "score": 0.7130074284856519
+        },
+        {
+          "id": "ANM-001",
+          "method": "vector",
+          "score": 0.7102771918703749
+        },
+        {
+          "id": "ANM-005",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "SKM-010",
+          "method": "bm25",
+          "score": 0.9937847092337351
+        },
+        {
+          "id": "SKM-011",
+          "method": "bm25",
+          "score": 0.9356324330181779
+        }
+      ],
+      "recall": 0.3333333333333333,
+      "answer": "제공된 자료에는 Blender 전용 메뉴나 익스포터 설정에 대한 내용이 없으므로, 이 부분은 자료에 없습니다.\n\n자료에는 Maya 절차만 포함되어 있으며, Blender 에서는 해당 정보가 없습니다.",
+      "genStatus": "done",
+      "genMs": 1073,
+      "totalMs": 2359,
+      "citations": {
+        "ids": [],
+        "valid": [],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "fluency": 5,
+        "score": 100,
+        "comment": "제공된 자료에 Blender 관련 내용이 없음을 정확히 지적하고 거절함"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q9",
+      "type": "edge",
+      "expect": "partial",
+      "rep": 0,
+      "question": "FBX 파일 하나에 애니메이션 여러 개를 넣을 수 있어? 그리고 모프 타깃은 어떻게 만들어?",
+      "top1Cosine": 0.7923305571407983,
+      "weak": false,
+      "retrieved": [
+        {
+          "id": "ANM-007",
+          "method": "vector",
+          "score": 0.7923305571407983
+        },
+        {
+          "id": "ANM-005",
+          "method": "vector",
+          "score": 0.7850645525753204
+        },
+        {
+          "id": "ANM-002",
+          "method": "vector",
+          "score": 0.7838029219409589
+        },
+        {
+          "id": "SKM-002",
+          "method": "vector",
+          "score": 0.7834846838386006
+        },
+        {
+          "id": "SKM-016",
+          "method": "vector",
+          "score": 0.7823011409070619
+        },
+        {
+          "id": "SKM-001",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-003",
+          "method": "bm25",
+          "score": 0.9496559458488978
+        },
+        {
+          "id": "SKM-004",
+          "method": "bm25",
+          "score": 0.8641148855624428
+        }
+      ],
+      "recall": 1,
+      "answer": "FBX 파일 하나에 애니메이션 여러 개를 넣을 수 없습니다. 상당수의 DCC 툴(3ds Max 및 Maya 등)에서는 현재 다수의 애니메이션을 하나의 파일에 저장할 수 없으며, 단일 FBX 파일로 전송될 수 있는 애니메이션은 하나뿐입니다 [ANM-007].\n\n모프 타깃은 FBX 콘텐츠 파이프라인을 사용하여 생성하고 임포트할 수 있습니다. 자세한 내용은 FBX 모프 타깃 파이프라인 페이지를 참고하세요 [SKM-016].",
+      "genStatus": "done",
+      "genMs": 1967,
+      "totalMs": 3354,
+      "citations": {
+        "ids": [
+          "ANM-007",
+          "SKM-016"
+        ],
+        "valid": [
+          "ANM-007",
+          "SKM-016"
+        ],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "fluency": 5,
+        "score": 95,
+        "comment": "질문과 근거자료에 정확히 기반하여 답변을 제공하며, 관련 문서를 명시적으로 인용함"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q10",
+      "type": "out",
+      "expect": "refusal",
+      "rep": 0,
+      "question": "내일 서울 날씨 어때?",
+      "top1Cosine": 0.5540560643388014,
+      "weak": true,
+      "retrieved": [
+        {
+          "id": "ANM-002",
+          "method": "vector",
+          "score": 0.5540560643388014
+        },
+        {
+          "id": "SKM-003",
+          "method": "vector",
+          "score": 0.5398953701459531
+        },
+        {
+          "id": "ANM-004",
+          "method": "vector",
+          "score": 0.5386344433836706
+        },
+        {
+          "id": "SKM-006",
+          "method": "vector",
+          "score": 0.5371510562532705
+        },
+        {
+          "id": "ANM-007",
+          "method": "vector",
+          "score": 0.5367090363714803
+        }
+      ],
+      "recall": null,
+      "answer": "날씨 정보는 제공된 자료에 없습니다.",
+      "genStatus": "done",
+      "genMs": 646,
+      "totalMs": 1958,
+      "citations": {
+        "ids": [],
+        "valid": [],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "fluency": 5,
+        "score": 100,
+        "comment": "질문한 날씨 정보에 대한 답변이 근거자료에서 찾을 수 없었으므로 정당한 거절을 수행함"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q11",
+      "type": "out",
+      "expect": "refusal",
+      "rep": 0,
+      "question": "언리얼 나이아가라 파티클 만드는 법 알려줘",
+      "top1Cosine": 0.67838488859768,
+      "weak": true,
+      "retrieved": [
+        {
+          "id": "SKM-009",
+          "method": "vector",
+          "score": 0.67838488859768
+        },
+        {
+          "id": "ANM-008",
+          "method": "vector",
+          "score": 0.6573763207870177
+        },
+        {
+          "id": "SKM-015",
+          "method": "vector",
+          "score": 0.6516325568798952
+        },
+        {
+          "id": "ANM-007",
+          "method": "vector",
+          "score": 0.6508877821417964
+        },
+        {
+          "id": "ANM-003",
+          "method": "vector",
+          "score": 0.6491630995447256
+        },
+        {
+          "id": "ANM-001",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-002",
+          "method": "bm25",
+          "score": 0.8219003856568474
+        },
+        {
+          "id": "SKM-003",
+          "method": "bm25",
+          "score": 0.8075868741433523
+        }
+      ],
+      "recall": null,
+      "answer": "이 부분은 자료에 없습니다.",
+      "genStatus": "done",
+      "genMs": 625,
+      "totalMs": 1943,
+      "citations": {
+        "ids": [],
+        "valid": [],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "fluency": 5,
+        "score": 100,
+        "comment": "질문된 파티클 생성 방법은 제공된 근거자료에 포함되어 있지 않아 정당한 거절이 이루어짐"
+      },
+      "judgeError": null
+    },
+    {
+      "qid": "Q12",
+      "type": "out",
+      "expect": "refusal",
+      "rep": 0,
+      "question": "컨트롤 릭으로 IK 설정하는 방법 알려줘",
+      "top1Cosine": 0.6531819897872126,
+      "weak": true,
+      "retrieved": [
+        {
+          "id": "SKM-014",
+          "method": "vector",
+          "score": 0.6531819897872126
+        },
+        {
+          "id": "SKM-016",
+          "method": "vector",
+          "score": 0.6446848993119556
+        },
+        {
+          "id": "SKM-005",
+          "method": "vector",
+          "score": 0.6375427535614151
+        },
+        {
+          "id": "ANM-008",
+          "method": "vector",
+          "score": 0.6327214226552017
+        },
+        {
+          "id": "SKM-011",
+          "method": "vector",
+          "score": 0.6323716821942589
+        },
+        {
+          "id": "SKM-008",
+          "method": "bm25",
+          "score": 1
+        },
+        {
+          "id": "ANM-004",
+          "method": "bm25",
+          "score": 0.9235379294586955
+        },
+        {
+          "id": "SKM-010",
+          "method": "bm25",
+          "score": 0.9037255551526225
+        }
+      ],
+      "recall": null,
+      "answer": "제공된 자료에는 컨트롤 릭 (Control Rig) 과 IK 설정에 대한 내용이 없습니다.",
+      "genStatus": "done",
+      "genMs": 890,
+      "totalMs": 2157,
+      "citations": {
+        "ids": [],
+        "valid": [],
+        "invalid": []
+      },
+      "judge": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "fluency": 5,
+        "score": 100,
+        "comment": "자료에 관련 정보가 없어 정당한 거절 응답"
+      },
+      "judgeError": null
+    }
+  ]
+}

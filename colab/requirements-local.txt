@@ -1,0 +1,9 @@
+# 로컬 게이트웨이(CPU)용. 확인한 버전: torch 2.15.0+cpu, torchvision 0.29.2+cpu, transformers 5.25.1, sentence-transformers 6.3.0
+#   .venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+#   .venv\Scripts\python.exe -m pip install -r colab\requirements-local.txt
+sentence-transformers>=6.1.0
+transformers>=5.18
+pillow
+fastapi
+uvicorn[standard]
+httpx

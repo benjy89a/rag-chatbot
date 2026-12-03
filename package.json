@@ -1,0 +1,14 @@
+{
+  "name": "ue5-fbx-rag-chatbot",
+  "private": true,
+  "type": "module",
+  "description": "UE 5.4 FBX 스켈레탈 메시·애니메이션 파이프라인 공식 문서 기반 RAG 안내 챗봇 (순수 JS + Colab 게이트웨이)",
+  "scripts": {
+    "serve": "npx --yes serve@14.2.4 web -l 5173",
+    "gateway:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-gateway.ps1",
+    "embed": "node scripts/embed-docs.mjs",
+    "check": "node scripts/check-retrieval.mjs",
+    "eval": "node scripts/run-eval.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
