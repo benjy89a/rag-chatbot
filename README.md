@@ -2,7 +2,7 @@
 
 Maya·Blender에서 만든 스켈레탈 메시와 애니메이션을 FBX로 언리얼 엔진 5.4에 옮길 때의 규칙을 **에픽게임즈 공식 한국어 문서**에서만 찾아 답하는 챗봇입니다. 답변마다 근거 조각 `[ID]`, 검색된 상위 청크와 점수, 자동 판정 배지, 사람 피드백을 함께 보여 줍니다.
 
-- 배포 주소: _(Pages 배포 후 기입)_
+- 배포 주소: https://benjy89a.github.io/rag-chatbot/
 - 기획서: [PRD.md](PRD.md)
 - 자료 (공식 한국어판 6개 페이지, 2026-12-03 대조):
   - [FBX 콘텐츠 파이프라인 (개요)](https://dev.epicgames.com/documentation/ko-kr/unreal-engine/fbx-content-pipeline?application_version=5.4) `OVR`
@@ -78,7 +78,7 @@ http://localhost:5173/?profile=local 을 열면 바로 연결됩니다.
 배포된 Pages에서 로컬 Ollama를 쓰려면 Ollama 허용 출처에 Pages 주소를 추가하고 Ollama를 다시 켭니다. Chrome이 로컬 네트워크 접근 권한을 물으면 허용합니다.
 
 ```powershell
-[Environment]::SetEnvironmentVariable("OLLAMA_ORIGINS", "https://<계정>.github.io", "User")
+[Environment]::SetEnvironmentVariable("OLLAMA_ORIGINS", "https://benjy89a.github.io", "User")
 ```
 
 **같은 모델인지 확인했습니다** (`node scripts/compare-ollama-embed.mjs`, 2026-12-03). Ollama `embeddinggemma-2:270m`(Q8_0)과 HF `google/embeddinggemma-2`(float32)를 비교한 결과입니다.
