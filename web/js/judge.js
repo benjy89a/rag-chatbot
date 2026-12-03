@@ -49,7 +49,7 @@ export async function runJudge({ base, key, model, question, results, answer, th
   let useFormat = true;
   let forceThinkOff = thinkingOff;
   for (let i = 0; i < 3; i++) {
-    const extra = { temperature: 0 };
+    const extra = { temperature: 0, max_tokens: 600 }; // 판정 JSON은 짧다. 반복 루프 방지
     if (useFormat) extra.response_format = { type: "json_object" };
     if (forceThinkOff) Object.assign(extra, { chat_template_kwargs: { enable_thinking: false }, reasoning_effort: "none" });
     const messages = buildJudgeMessages({ question, results, answer, jsonHint: !useFormat });

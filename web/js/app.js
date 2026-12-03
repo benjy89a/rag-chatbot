@@ -2,7 +2,7 @@ import { ApiError, ERROR_GUIDE, listModels, normalizeBase, streamChat } from "./
 import { PAGES, PAGE_KEYS, pageTitle } from "./pages.js";
 import { EMBED_MODEL, EMBED_DIM, OLLAMA_EMBED_MODEL, checkVector, embedQuery, embedTexts, queryInput } from "./embed.js";
 import { buildBm25Index, hybridSearch, DEFAULT_SEARCH } from "./search.js";
-import { buildMessages, extractCitations, nowKST } from "./prompt.js";
+import { buildMessages, extractCitations, nowKST, ANSWER_MAX_TOKENS } from "./prompt.js";
 import { runJudge } from "./judge.js";
 import { saveRecord, updateRecord, allRecords, clearRecords, exportJSON, disagreement } from "./feedback.js";
 
@@ -497,7 +497,7 @@ async function ask(question) {
     try {
       out = await streamChat({
         base: eng.base, key: eng.key, model: eng.model, messages, signal: controller.signal,
-        extra: { temperature: 0.3, ...thinkExtra(turn.settings.prompt.thinkingOff) },
+        extra: { temperature: 0.3, max_tokens: ANSWER_MAX_TOKENS, ...thinkExtra(turn.settings.prompt.thinkingOff) },
         onDelta: (_d, full) => { turn.answer = full; turn.dom.thinking.textContent = ""; if (!raf) raf = requestAnimationFrame(paint); },
         onReasoning: (r) => { thinkChars += r.length; if (!turn.answer) turn.dom.thinking.textContent = `모델이 생각 중… (${thinkChars}자)`; },
       });
@@ -513,6 +513,7 @@ async function ask(question) {
     step(turn, "gen", out.status === "done" ? "done" : "fail", Math.round(performance.now() - t2));
     if (out.status === "aborted") setStatus(turn, "warn", "중지했습니다. 지금까지 받은 답변과 출처는 유지됩니다.");
     else if (out.status === "cut") setStatus(turn, "warn", "응답이 중단됨: 서버가 [DONE] 없이 스트림을 끝냈습니다.");
+    else if (out.finishReason === "length") setStatus(turn, "warn", `답변이 최대 길이(${ANSWER_MAX_TOKENS}토큰)에서 잘렸습니다. 같은 문장을 반복했을 수 있습니다.`);
     else if (out.status === "error") { setStatus(turn, "bad", `${out.error.message} ${out.error.detail || ""}`); showBanner(out.error, () => ask(question)); }
     if (!turn.answer.trim()) {
       if (out.status === "done") setStatus(turn, "warn", "모델이 빈 답변을 보냈습니다. 생각 모드 끄기 설정을 확인하세요.");

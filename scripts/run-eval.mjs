@@ -7,7 +7,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { embedQuery } from "../web/js/embed.js";
 import { buildBm25Index, hybridSearch, DEFAULT_SEARCH } from "../web/js/search.js";
-import { buildMessages, extractCitations } from "../web/js/prompt.js";
+import { buildMessages, extractCitations, ANSWER_MAX_TOKENS } from "../web/js/prompt.js";
 import { streamChat } from "../web/js/api.js";
 import { runJudge } from "../web/js/judge.js";
 import { gatewayEnv } from "./_env.mjs";
@@ -52,7 +52,7 @@ for (const q of questions) {
     const tg = Date.now();
     let out;
     try {
-      out = await streamChat({ base: gen.base, key: gen.key, model: gen.model, messages, extra: { temperature: 0.3, ...thinkExtra } });
+      out = await streamChat({ base: gen.base, key: gen.key, model: gen.model, messages, extra: { temperature: 0.3, max_tokens: ANSWER_MAX_TOKENS, ...thinkExtra } });
     } catch (e) {
       out = { text: "", status: "error", error: e };
     }
@@ -66,14 +66,14 @@ for (const q of questions) {
     const row = {
       qid: q.qid, type: q.type, expect: q.expect, rep, question: q.question,
       top1Cosine: r.top1Cosine, weak: r.weak, retrieved: r.results.map((x) => ({ id: x.chunk.id, method: x.method, score: x.score })),
-      recall, answer: out.text, genStatus: out.status, genMs, totalMs: Date.now() - t0,
+      recall, answer: out.text, genStatus: out.status, finishReason: out.finishReason || null, genMs, totalMs: Date.now() - t0,
       citations: cit, judge: judge.ok ? judge.result : null, judgeError: judge.ok ? null : judge.error,
     };
     rows.push(row);
     const j = row.judge;
     console.log(`${q.qid}${repeat > 1 ? `#${rep + 1}` : ""} ${q.type.padEnd(4)} top1=${r.top1Cosine.toFixed(3)}${r.weak ? "⚠" : " "} cite=${cit.valid.length}/${cit.ids.length} ` +
       (j ? `score=${j.score} g=${+j.grounded} nh=${+j.noHalluc} c=${+j.cited} ref=${+j.refusal} fl=${j.fluency}` : `judgeError=${row.judgeError?.kind}`) +
-      ` gen=${(genMs / 1000).toFixed(1)}s`);
+      ` gen=${(genMs / 1000).toFixed(1)}s${out.finishReason === "length" ? " ✂잘림" : ""}`);
   }
 }
 

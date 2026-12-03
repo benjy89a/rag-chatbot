@@ -3,6 +3,10 @@
 export const REFUSAL_TEXT =
   "제공된 UE 5.4 FBX 스켈레탈 메시·애니메이션 관련 공식 문서에는 해당 내용이 없습니다.";
 
+// 답변 길이 상한. 4B 모델이 같은 문장을 반복하는 루프에 빠지면 vLLM max-model-len(100k)까지 생성을 멈추지 않는다(colab-v2 Q7, F16).
+// 가장 긴 정상 답변(Q15, 약 1,500자)도 1,000토큰 안쪽이라 여유를 둔 값.
+export const ANSWER_MAX_TOKENS = 1536;
+
 export const PROMPT_VARIANTS = {
   base: "기본",
   short: "길이 제한 강화",
