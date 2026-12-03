@@ -252,6 +252,10 @@ Colab 구성(vLLM + 게이트웨이 + ngrok)은 2026-12-03에 두 가지로 확�
 - Chrome에서 Colab 프로필로 질문해 답변 정상
 - 평가 12문항은 위 colab-base 행 참조
 
+배포 사이트(https://benjy89a.github.io/rag-chatbot/)는 2026-12-03에 **로컬 프로필**로 확인했습니다.
+- `OLLAMA_ORIGINS=https://benjy89a.github.io` 설정 후 Ollama CORS 사전 요청이 204와 허용 출처 헤더로 응답(설정 전에는 403)
+- 배포 페이지에서 로컬 Ollama(qwen3.5:4b + embeddinggemma-2:270m)에 연결하고 질문해 답변 정상(사용자 확인)
+
 | ID | 항목 | 결과 |
 |---|---|---|
 | A1 | 소개 화면(대상·자료·출처 확인법·범위 밖 처리·두 배지 설명) | 확인 |
