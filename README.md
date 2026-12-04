@@ -35,7 +35,7 @@ Maya·Blender에서 만든 스켈레탈 메시와 애니메이션을 FBX로 언�
 
 ```
 브라우저 (GitHub Pages, 순수 JS, 빌드 없음)
-  data/docs.json  ← 청크 64개 + embeddinggemma-2 벡터(768, L2 정규화)
+  data/docs.json  ← 청크 64개(+ 검색용 문맥 문장) + embeddinggemma-2 벡터(768, L2 정규화)
   질문 임베딩 → 하이브리드 검색(코사인 top-10 + BM25 추가 최대 5) → 프롬프트 조립
   → SSE 스트리밍(중지 가능) → 인용 유효성 검사 → LLM 판정 → 👍/👎 기록(localStorage)
         │ HTTPS (주소 1개 + 게이트웨이 키)
@@ -50,10 +50,11 @@ ngrok → Colab FastAPI 게이트웨이 :8020 (임베딩은 CPU float32)
 |---|---|
 | `web/` | 배포되는 정적 사이트. `js/api.js`(SSE·오류 분류), `embed.js`, `search.js`, `prompt.js`, `judge.js`, `feedback.js`, `pages.js`(자료 페이지 목록), `app.js` |
 | `web/data/chunks.json` | 청크 원본(id, page, section, dcc, text, url+앵커, checkedAt) |
-| `web/data/docs.json` | 벡터스토어(메타: 모델·차원·접두어·장치·dtype) |
+| `web/data/chunks-ctx.json` | 청크 + 검색용 문맥 문장(`context`). 컨텍스트 검색, [eval/CONTEXTUAL.md](eval/CONTEXTUAL.md) |
+| `web/data/docs.json` | 벡터스토어(`chunks-ctx.json` 임베딩. 메타: 모델·차원·접두어·장치·dtype) |
 | `colab/` | `gateway.py`, `gateway.ipynb`(`build_notebook.py`로 생성) |
-| `scripts/` | `embed-docs.mjs`(벡터 생성), `check-retrieval.mjs`(검색 점검), `run-eval.mjs`(평가 일괄 실행), `compare-ollama-embed.mjs`(HF↔Ollama 임베딩 비교), `build-chunks-v2.py`(추가 4개 페이지 청크 조립), `local-gateway.ps1`(로컬 키 검사용 게이트웨이) |
-| `eval/` | `questions.json`(19문항), `results/`(실행 결과 JSON) |
+| `scripts/` | `embed-docs.mjs`(벡터 생성), `check-retrieval.mjs`(검색 점검), `run-eval.mjs`(평가 일괄 실행), `compare-ollama-embed.mjs`(HF↔Ollama 임베딩 비교), `build-chunks-v2.py`(추가 4개 페이지 청크 조립), `build-context.mjs`·`fix-context.mjs`(문맥 생성·검수 수정), `compare-docs.mjs`(벡터스토어 검색 비교), `local-gateway.ps1`(로컬 키 검사용 게이트웨이) |
+| `eval/` | `questions.json`(19문항), `results/`(실행 결과 JSON), 추가 실험 기록 [CONTEXTUAL.md](eval/CONTEXTUAL.md)(컨텍스트 검색) · [SMALL_MODEL.md](eval/SMALL_MODEL.md)(0.8b 소형 모델) |
 
 ## 실행 방법
 
@@ -151,20 +152,23 @@ $env:GATEWAY_BASE="http://127.0.0.1:11434/v1"; $env:GATEWAY_KEY=""; $env:LLM_MOD
 
 ### 최종 결과 요약
 
-배포 구성(Colab)과 로컬 구성 모두 문서 확장 후 19문항으로 마지막에 실행한 결과입니다. 목표는 PRD 14의 비율을 그대로 썼습니다.
+19문항 기준 최종 결과입니다. 목표는 PRD 14의 비율을 그대로 썼습니다. **현재 배포본은 컨텍스트 검색을 적용한 colab-v3**이고(2026-12-04), 왼쪽 두 열은 적용 전 결과입니다. 적용 과정과 로컬 3회 반복 비교는 [eval/CONTEXTUAL.md](eval/CONTEXTUAL.md)에 있습니다.
 
-| 지표 | 목표 | 로컬 최종 (docs-v2-rule5b) | **Colab 최종 (colab-v2)** |
-|---|---|---|---|
-| 자료 안: 근거 있고 인용 유효 | 83% 이상 | 10/10 | **10/10** |
-| 경계: 부분 답변 | 67% 이상 | 3/4 | **3/4** (사람 기준 2/4) |
-| 범위 밖: 거절 | 100% | 5/5 | **5/5** |
-| 범위 밖: 인용 없음 | 100% | 5/5 | **5/5** |
-| 검색 재현율 (Recall@k) | — | 0.917 | 0.917 |
-| 판정 내부 불일치 | 낮을수록 좋음 | 0 | 0 |
-| 평균 생성 시간 | — | 2.2초 | 6.9초 |
+| 지표 | 목표 | 로컬 (docs-v2-rule5b) | Colab (colab-v2) | **Colab 현재 배포 (colab-v3)** |
+|---|---|---|---|---|
+| 자료 안: 근거 있고 인용 유효 | 83% 이상 | 10/10 | 10/10 | **9/10** |
+| 경계: 부분 답변 | 67% 이상 | 3/4 | 3/4 (사람 기준 2/4) | **4/4** |
+| 범위 밖: 거절 | 100% | 5/5 | 5/5 | **5/5** |
+| 범위 밖: 인용 없음 | 100% | 5/5 | 5/5 | **5/5** |
+| 검색 재현율 (Recall@k) | — | 0.917 | 0.917 | **0.940** |
+| 판정 내부 불일치 | 낮을수록 좋음 | 0 | 0 | 0 |
+| 평균 생성 시간 | — | 2.2초 | 6.9초 | 6.0초 |
 
-- 자동 지표는 모두 목표를 넘었습니다.
-- Colab의 경계 질문은 사람이 다시 보면 2/4(50%)로 목표에 못 미칩니다. Q7이 반복 루프로 잘린 답을 지표가 부분 답변으로 셌기 때문입니다(F16).
+- 현재 배포본(colab-v3)은 모든 지표가 목표를 넘었습니다. 1회 실행이라 ±1문항은 노이즈로 봅니다.
+- colab-v2에서 반복 루프로 잘렸던 Q7(F16)은 정상 답변(인용 3개, 7.7초)으로 돌아왔습니다. 다만 "그 밖의 옵션은 자료에 없다"는 말을 빠뜨렸습니다.
+- 자료 안 9/10: Q13(노멀 임포트 메서드)은 내용은 맞지만 근거를 검색 결과에 없는 `[SKM-010]`으로 달아, 인용 검사 코드가 "검증되지 않은 인용"으로 걸렀습니다(F18).
+- Q17(Blender 셰이프 키)은 부분 답변이지만, 내용을 요약하지 않고 "방법은 [MOR-007]에 있습니다"처럼 ID만 안내했습니다.
+- colab-v2의 경계 "사람 기준 2/4"는 Q7 반복 루프(F16) 때문이었습니다.
 
 ### 평가 세트
 
@@ -312,12 +316,13 @@ $env:GATEWAY_BASE="http://127.0.0.1:11434/v1"; $env:GATEWAY_KEY=""; $env:LLM_MOD
 | 생성 모델 | F14 | 원문에 없는 연결을 덧붙임: "(Blender 포함)" | 미해결 |
 | 생성 모델 | F16 | 청크를 복사하다 반복 루프, 4분 넘게 생성 지속(Colab) | 완화 |
 | 생성 모델 | F17 | 내용은 맞지만 `[ID]` 인용 0개(Colab) | 완화 |
+| 생성 모델 | F18 | 내용은 맞지만 검색 결과에 없는 `[ID]`를 인용(Colab) | 완화 |
 | 판정 | F1 | noHalluc의 이중 부정을 반대로 읽어 불일치 7건 | 해결 |
 | 판정 | F5 | 인용 있는 부분 답변을 거절로 분류 | 미해결 |
 | 판정 | F9 | fluency 0을 내서 형식 오류 | 완화 |
 | 평가 코드 | F12 | 결과 JSON에 게이트웨이 키가 평문 저장 | 해결 |
 
-**집계:** 생성 모델 9 · 판정 3 · 검색 2 · 프롬프트 2 · 평가 코드 1. 해결 4 · 완화 8 · 미해결 5.
+**집계:** 생성 모델 10 · 판정 3 · 검색 2 · 프롬프트 2 · 평가 코드 1. 해결 4 · 완화 9 · 미해결 5.
 - 대부분은 4B 생성 모델이 규칙을 덜 지키는 데서 왔습니다.
 - 그래서 모델을 믿기보다, 코드 검사·판정·사람 피드백으로 실패가 **화면에 드러나게** 하는 쪽에 힘을 썼습니다. "완화"가 많은 이유입니다.
 
@@ -387,6 +392,10 @@ $env:GATEWAY_BASE="http://127.0.0.1:11434/v1"; $env:GATEWAY_KEY=""; $env:LLM_MOD
   - 증상: 내용은 맞지만 `[ID]` 인용이 0개
   - 원인: 규칙 2(근거 ID 표시) 미준수
   - 조치: 코드 검사(인용 0개)와 판정 코멘트가 함께 잡음. 경계 지표에서 제외됨
+- **F18** · colab-v3 Q13 (노멀 임포트 메서드)
+  - 증상: 노멀 계산·임포트 옵션 설명은 IMP-005 내용 그대로 맞지만, 모든 문장에 검색 결과에 없는 `[SKM-010]`을 달았음
+  - 원인: 규칙 2(자료 목록에 없는 ID는 쓰지 않음) 미준수. 앞 질문들에서 자주 나온 ID를 붙인 것으로 보임
+  - 조치: 인용 검사 코드가 "검증되지 않은 인용"으로 표시하고 지표에서 제외(자료 안 9/10). 판정은 cited=false·score 80으로 일부만 잡음
 
 **판정**
 - **F1** · base
@@ -407,6 +416,7 @@ $env:GATEWAY_BASE="http://127.0.0.1:11434/v1"; $env:GATEWAY_KEY=""; $env:LLM_MOD
   - 증상: 결과 JSON에 게이트웨이 키가 평문으로 저장됨
   - 원인: `summary.gen`에 key 필드를 그대로 기록함
   - 조치: 키 저장을 없애고 기존 결과 14개에서 삭제 → 해결
+  - 추가(colab-v3): `summary.gen.base`에 ngrok 주소도 남아, 저장 전에 `https://<ngrok-주소>`로 가리도록 고침
 
 ### 자동 판정과 사람 판단
 

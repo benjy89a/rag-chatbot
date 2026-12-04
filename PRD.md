@@ -10,7 +10,7 @@
 | 임베딩 모델 | `google/embeddinggemma-2` (텍스트 인코더만, 768차원) — Colab에서 실행 |
 | 웹 앱 | 순수 JavaScript 정적 사이트 (빌드 도구 없음) → GitHub Pages |
 | 배포 | https://benjy89a.github.io/rag-chatbot/ (저장소 https://github.com/benjy89a/rag-chatbot) |
-| 상태 | v3 — 구현·배포 완료. 자료 6개 페이지·청크 64개로 확장(2026-12-03) |
+| 상태 | v4 — 구현·배포 완료. 자료 6개 페이지·청크 64개로 확장(2026-12-03), 컨텍스트 검색 적용(2026-12-04, 7.3·9.1) |
 
 ## 1. 문제 정의
 
@@ -135,6 +135,7 @@
 | `text` | 원문 문장을 그대로 사용, 최소 120자. 앞뒤 문단 없이 읽어도 주어가 분명해야 함. Maya 탭 내용은 "Maya에서는"을 명시. 원문에 없는 평가·수치·관계는 보태지 않음 |
 | `url` | 원문 URL에 섹션 앵커를 붙임. 열었을 때 해당 섹션으로 이동하는지 확인 |
 | `checkedAt` | 원문과 대조한 날짜 |
+| `context` | (검색 전용, `web/data/chunks-ctx.json`에만 있음) 이 조각이 어느 문서의 무엇에 관한 부분인지, DCC 전용인지 공통 규칙인지 밝히는 2~3문장. 4B 모델로 생성한 뒤 사람이 검수·수정(7.3). 답변 프롬프트와 출처 표시에는 쓰지 않음 |
 
 - 청크 수: 두 페이지 합계 24개(SKM 16 · ANM 8). 처음 목표는 11~15개였으나, 120자 이상이면서 한 청크가 한 주제만 담도록 나누다 보니 늘었습니다. 섹션 하나에 여러 주제가 섞인 곳(익스포트 옵션, LOD, 임포트 옵션)을 쪼갰고, Maya 탭 내용(SKM-005·006·010·013, ANM-004)은 공통 내용과 분리했습니다. SKM 앵커 13개는 모두 원문 페이지에 요소 id로 존재함을 확인했습니다.
 - v2 청크 수: 6개 페이지 합계 **64개**(SKM 16 · ANM 8 · OVR 2 · IMP 18 · MOR 7 · LOD 13). 추가분 40개의 앵커 33개도 원문 HTML의 요소 id와 대조했습니다. 기존 24개 청크와 벡터는 바꾸지 않았습니다(재임베딩 후 최대 1−cos 8.7e-8).
@@ -143,7 +144,8 @@
 
 - 청크마다 `vector`(768개 숫자, L2 정규화)를 붙인 파일입니다. 미리 계산해 저장소에 커밋합니다.
 - 생성: `scripts/embed-docs.mjs`(Node)가 게이트웨이 `/v1/embeddings`를 호출해 만듭니다. 현재 파일은 같은 게이트웨이 코드를 로컬 CPU(float32)로 띄워 생성했습니다(README 구현 메모).
-- 문서 입력 형식: `title: {section} | text: {text}`
+- **컨텍스트 검색 (2026-12-04 적용):** 청크마다 문맥 문장(`context`, 7.2)을 붙여 임베딩합니다. 순서는 `chunks.json` → `build-context.mjs`(4B로 문맥 생성) → `fix-context.mjs`(사람 검수 수정 21개) → `chunks-ctx.json` → `embed-docs.mjs` → `docs.json`. 검색 재현율 0.917 → 0.940, 자료 안·범위 밖 1위 점수 간격 0.017 → 0.029. 실험과 수정 내역은 `eval/CONTEXTUAL.md`.
+- 문서 입력 형식: `title: {section} | text: {text}` (문맥이 있으면 `{text}` 자리에 `{context}\n{text}`)
 - 질문 입력 형식: `task: search result | query: {질문}`
 - 접두어는 **클라이언트 공용 모듈(`web/js/embed.js`) 한 곳에서** 붙입니다. 브라우저와 Node 스크립트가 같은 모듈을 씁니다.
 - `docs.json`에는 모델 ID, 차원, 접두어 규칙, 생성일 메타데이터를 함께 기록합니다. 앱은 로드할 때 모델 ID와 차원이 맞는지 확인하고, 다르면 경고합니다.
@@ -188,7 +190,7 @@
 ### 9.1 하이브리드 검색 (기본 설정)
 
 - 벡터: 코사인 유사도 상위 10개
-- BM25: 청크 본문만 검색. 벡터 결과와 겹치지 않는 양수 점수 후보를 최대 5개 추가
+- BM25: 청크 본문과 문맥 문장(`context`)을 검색(ID·section 제외). 벡터 결과와 겹치지 않는 양수 점수 후보를 최대 5개 추가
 - 점수 표시: vector는 코사인 유사도, bm25는 추가된 후보 중 최고점으로 나눈 상대값입니다. 기준이 다르므로 항상 방식을 함께 표시합니다.
 - 실험할 수 있도록 설정 패널에서 바꿀 수 있는 값:
   - 벡터 top-k
@@ -396,7 +398,8 @@
 ## 16. 확장 (평가 기준 5번 대응, MVP 이후)
 
 1. **선택 엔진 비교:** Colab vLLM과 로컬 Ollama에 같은 질문을 보내 답변 속도, 판정, 루브릭을 비교합니다(E5).
-2. **검색 고도화:** RRF 결합(E2), `page`·`dcc` 메타데이터 필터. 예: "Blender" 질문에서 `dcc:maya` 청크의 가중치를 낮춤.
+2. **검색 고도화:** RRF 결합(E2), `page`·`dcc` 메타데이터 필터. 예: "Blender" 질문에서 `dcc:maya` 청크의 가중치를 낮춤. **컨텍스트 검색(적용, 7.3)** 으로 공통 규칙 청크가 Blender 질문에 더 잘 걸리게 함(`eval/CONTEXTUAL.md`).
+5. **소형 모델 실험:** 생성 모델을 0.8b로 낮추고 약한 근거 코드 거절·자료 형식 변경으로 보완할 수 있는지 측정(`eval/SMALL_MODEL.md`). 코드 거절만 효과가 있었고 기본 모델은 4B 유지.
 3. **피드백 순환:** 내보낸 피드백 중 👎 사례를 실패 분석(11.5)에 넣고, 프롬프트·검색 설정 개선으로 연결합니다.
 4. **과정 관찰 UI:** 근거 모달, 단계 표시, 경고 배지(MVP에 포함). 추가로 판정과 피드백이 엇갈리는 사례를 표시합니다.
 
@@ -411,15 +414,21 @@ web/                         # GitHub Pages 배포 대상 (빌드 없음)
   index.html
   css/style.css
   js/  app.js api.js embed.js search.js prompt.js judge.js feedback.js pages.js
-  data/chunks.json  data/docs.json
+  data/chunks.json           # 청크 원본
+  data/chunks-ctx.json       # 청크 + 검색용 문맥(context)
+  data/docs.json             # 벡터스토어 (chunks-ctx.json 임베딩)
 scripts/
-  embed-docs.mjs             # chunks.json → docs.json (게이트웨이 호출)
+  build-context.mjs          # 청크별 문맥 생성(Ollama 4B) → chunks-ctx.json
+  fix-context.mjs            # 문맥 사람 검수 수정
+  embed-docs.mjs             # chunks-ctx.json → docs.json (게이트웨이 호출)
+  compare-docs.mjs           # 두 벡터스토어의 검색만 비교
   check-retrieval.mjs        # 질문별 상위 청크·점수 출력, --hybrid
   run-eval.mjs               # 평가 세트 일괄 실행 → eval/results/
   compare-ollama-embed.mjs   # HF↔Ollama 임베딩 동등성 확인
   build-chunks-v2.py         # 추가 4개 페이지 청크 조립(원문 블록 번호 지정)
   local-gateway.ps1          # 로컬 키 검사용 게이트웨이
 eval/questions.json  eval/results/
+eval/CONTEXTUAL.md  eval/SMALL_MODEL.md   # 추가 실험 기록(컨텍스트 검색, 0.8b 소형 모델)
 .github/workflows/pages.yml
 ```
 

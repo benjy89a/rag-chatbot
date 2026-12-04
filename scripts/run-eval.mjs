@@ -87,8 +87,10 @@ const by = (t) => rows.filter((x) => x.type === t);
 const cnt = (arr, f) => arr.filter(f).length;
 const inR = by("in"), edgeR = by("edge"), outR = by("out");
 const judged = rows.filter((x) => x.judge);
+// ngrok 주소는 결과 파일(공개 저장소)에 남기지 않는다. 키와 함께 알려지면 게이트웨이를 누구나 쓸 수 있다.
+const redactBase = (b) => b.replace(/^https:\/\/[^/]*ngrok[^/]*/i, "https://<ngrok-주소>");
 const summary = {
-  label, at: new Date().toISOString(), gen: { base: gen.base, model: gen.model }, judgeModel: gw.model, settings, variant, chunkFormat, docsFile: get("docs", "docs.json"), thinkingOff, codeRefusal, repeat, embed: meta.model,
+  label, at: new Date().toISOString(), gen: { base: redactBase(gen.base), model: gen.model }, judgeModel: gw.model, settings, variant, chunkFormat, docsFile: get("docs", "docs.json"), thinkingOff, codeRefusal, repeat, embed: meta.model,
   n: rows.length,
   in_cited: `${cnt(inR, (x) => x.judge?.cited)}/${inR.length}`,
   in_citeValid: `${cnt(inR, (x) => x.citations.ids.length && !x.citations.invalid.length)}/${inR.length}`,
