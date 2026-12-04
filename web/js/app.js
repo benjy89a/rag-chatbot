@@ -36,8 +36,8 @@ function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.
 const PROFILES = {
   colab: {
     base: "", model: "cyankiwi/Qwen3.5-4B-AWQ-4bit",
-    basePh: "https://xxxx.ngrok-free.app/v1", keyPh: "Colab ③에서 정한 게이트웨이 키",
-    hint: "Colab 노트북 ⑥에서 출력된 ngrok 주소를 넣습니다. 답변·판정: vLLM, 임베딩: Colab 게이트웨이(embeddinggemma-2).",
+    basePh: "https://xxxx.ngrok-free.app/v1", keyPh: "게이트웨이 키 (키 없는 서버면 비워 두세요)",
+    hint: "Colab 노트북 ⑥에서 출력된 ngrok 주소를 넣습니다. 키 검사가 없는 서버면 키 칸은 비워 둡니다. 답변·판정: vLLM · 임베딩: google/embeddinggemma-2 (질문·문서 벡터 모두 이 모델로 만들었으므로 서버에 embeddinggemma-2가 있어야 검색됩니다).",
   },
   local: {
     base: "http://127.0.0.1:11434/v1", model: "qwen3.5:4b",
